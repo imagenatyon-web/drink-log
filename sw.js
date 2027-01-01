@@ -3,7 +3,7 @@
    - HTML: ネットワーク優先（更新がすぐ反映される。オフライン時はキャッシュ）
    - アイコン等の静的ファイル: キャッシュ優先
    - 他オリジンへの通信には一切関与しない */
-var CACHE_NAME = "drink-log-v0.14.2";
+var CACHE_NAME = "drink-log-v0.15.1";
 var CORE_ASSETS = [
   "./",
   "./index.html",
