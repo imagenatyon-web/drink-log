@@ -1,0 +1,3835 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111214">
+<meta name="description" content="飲んだお酒をタップで記録するアプリ">
+<link rel="manifest" href="./manifest.json">
+<meta property="og:title" content="DRINK LOG">
+<meta property="og:description" content="飲んだお酒をタップで記録するアプリ">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DRINK LOG">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23111214%22%2F%3E%3Cg%20transform%3D%22translate%28-19.28%2020.31%29%20scale%287.4%29%22%3E%3Cpath%20d%3D%22M46%2025h3a8%208%200%200%201%200%2016h-3.6%22%20fill%3D%22none%22%20stroke%3D%22%23aebfca%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M16%2019h31l-2.5%2034a4%204%200%200%201-4%203.7h-18a4%204%200%200%201-4-3.7Z%22%20fill%3D%22%23cfe3ea%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M17.8%2030h27.4l-1.7%2022.5H19.5Z%22%20fill%3D%22%23f0a832%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M17.8%2030h27.4l-.5%206H18.3Z%22%20fill%3D%22%23f7c65c%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M16.5%2020h30v7.5h-30Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2219%22%20r%3D%224.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2215.5%22%20r%3D%226%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2213.8%22%20r%3D%226.8%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2215.8%22%20r%3D%225.4%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219.5%22%20r%3D%223.8%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2228.5%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2219%22%20r%3D%221.3%22%20fill%3D%22%23f0e8d8%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2217%22%20r%3D%221%22%20fill%3D%22%23f0e8d8%22%2F%3E%3Cpath%20d%3D%22M25%2038v13M32%2038v13M39%2038v13%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%22.4%22%2F%3E%3Ccircle%20cx%3D%2228.5%22%20cy%3D%2245%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2240%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAABmJLR0QA/wD/AP+gvaeTAAATPklEQVR4nO2daZgU1bnHT3VV9T7MTDMswygwII5EQYTAQECvgbDKIghoJCS4haA3oNclPvhwldzcJ/dLxAVkCRIkKqAYl0yAILIKssOwy87sQ8/WS3XtVfdDz/RMyBRdXdupbs/v01BUnfPWzL/O8p73vAfLDeQBBKI9HLANQNgXJA6EIkgcCEWQOBCKIHEgFEHiQCiCxIFQBIkDoQgSB0IRJA6EIkgcCEWQOBCKIHEgFEHiQCiCxIFQBIkDoQgSB0IRJA6EIkgcCEWQOBCKIHEgFEHiQCiCxIFQBIkDoQgB2wBz8fv9Q4YMvuuuu3r06O71eB24I0bFKiorL3x/4dDhQ/X1DbANtDWZKQ6Xy/XItKmPPvbosKFDCaL9d5QkqbS09JNPPl2/YWM4HLbYwrQAy7DtkARBPPXkEy+88Hznzp1VPhIOh1esXPX22+/QNG2qbWlHRomjqKho1coV/frdo+HZsrLyZ597bv/+7wy3Kn3BPR4vbBuMYcqUyZ9s3FBQUKDt8ezs7JkzZ0Qp6siRI8Yalr5kiDhmz/7Fe8uWOp1OPYU4HI5RI0c6Xc49e/YaZVhak07iIEkyLy+vU6c8t9vD85woivHrkydPWv7eMofDmGn5sKFDqVjs0KHDhpSW1th9zEEQxKhRI8eNHTts2NDCwkKSJOPXRVEsKys/cPDAyZMnX1u40O/3G1ipJEnTZzy6a9cuA8tMR+wrDhzHH3/857975eVu3bpZX3tNTU3x0J9EIhHrq7YPNhVHcfGQt5a8WVRUBNGGw4ePXL5yuUvnzn6/P1hXV1VVdfbsuS1bttbW1kK0ykrsKI7p0x959523XS4XbEPaQZKko0eP/unNJdu2fQ3bFtOxnTheffV3r7z8EmwrkrNv3/4XX3r5woULsA0xEXuJ49GZM5cvXwbbCrVEo9Hf/ObZzVu2wDbELGw0lR00aNC6dR8QBA7bELU4nc4pUyaXXS87c+YMbFtMwS4tB4Zh33zz9YB774VtSMrwPD912iMZ6Xe3SzzHtGlT01EZAACSJNe8vzo7Oxu2IcZji24Fw7AP1v4lEAjANkQjPp8PA2D37j2wDTEYW7QcxcVDevfuDdsKXcyd++v8/HzYVhiMLcQxZvRo2Cboxe12T5s2FbYVBgNTHD16dB8xfPiMGdMnPDQBohlGMWH8eNgmGAyE2UpeXse5c+dOmvjQnXfeaXHVpiKKYs/C3hRFwTbEMCyNIcVx/PkF8xcsmG/sIqpNwHE8Pz//0qVLsA0xDOvE4ff7V61cMW7cWMtqtJ5umSUOi6ayHo+npOSrESOGW1BXqogCC2QZcxjgmR07dsyoUSNzc3KuXy+LxWL6C4SLRWOONe+vfvjhKRZUlBKyJFKN5aLAAgBIdwdvtmFzUYqili5d9uaSt3ieN6pM67FCHBMfemjdurVm16IBJhJkY637mnw5BYTLyMHQ3m+/nTPnycbGRgPLtBLTp7IEQSxa9JrZtWhDkv7ls5ZEg7/y+0eMWP/xRy6XrrBniJgujuHDh/fp08fsWrSBk55b/NMQhgwZ/N+LFhlerDWYLo4JE8aZWj5HN1GNFVRjOUs1AFlO6VmXN8flzXU4CAfu9HToipNuMyx8+umnehUWmlGy2ZgujuIhxeYVTodr6HCtwFECF2OiQaqpMsUCMHdW56xOvbPyCp0es5ZVSZKcM+dXJhVuKqaLI7+bWctRksBxdKjtFYGjBM6ODso0XR8wVxwYhgVyc00qvN3xoyRwJlWnh16FhV4v/NCIVDFXHLIsh0Kh5PdpAsPbce9iOGlSdTrp2qULbBNSxvRupabGrF0eOOEi/9UtgZNu0ukrq6hk2RTaD0EUz1+6zHHmNjkMy5pavhmYLo7jx4+bV7gnO9/lCzhwpwMnnZ4cX85tESrmdrnCkUg0SgmCcOvHRVGkYrGmplAgOztKxRKbbw1HkqRgMGhS4eZh+sLb5s1bZs163KTCMczh9ndy+zslrmT5fVl+n8rHcRz3eb0+80cDR44cTUc/uuktx46dO6urq82uxeaU/OMfsE3QgumrsqIohsPh8ePNdYXZmbq6+mef+0+zxzRmYEWY4Pr1G/bt229BRfbk9dffSNPd+laIQxTFX815wrxpi51ZuerP6zdsgG2FRqyLIR03afK61avSaLejTmRZ/uSzz9es+1BuWfGRZRCjqEiosT4YpGN29OTehHXiuOe+gV98ujGQm2NNdXCJ0uyx81fqQ1GlG8JNjdcuX7pw7vSZ0mNlVy5baZt6rBNHn759N3/1ZceAWd50W3Hw3NWq2jqVNwdraw/s2bFn+9aGOnv5QqzbDun1+ef8crbXY3zMhA2pqGuMUmpT3vr8/qK7+42aMLlrt9uqKsqjEbukU7ZuUxPLMJbVBR1ZSi2yBACA4/jQB376+yXvzXpmntdni60b1omDYX5AyaNTjDpqBcfxkeMm/eHtFf0GDjbUIi1YKI4fUmZxGUh6Hs/ODSxY+MaM2U8alVxVG9bVzXOc1s8p/ZBFXeIAAGAYNu7h6b999XWXy5TgRTVYKkxZ1vsrSxeMes/+gwa/+Pr/wsqhYrE4fjBth3Fv2ruo74LXFpP60rprw1pxpD6GT1MkQ9+0T9+7n5n/EoZhBpapBtRymILhbzpo2IjxU2cYW2ZS0JjDJIz/DB5+bHbhHZbm+7Y0P8exE6WFvZIsXhd2v93jTjI+D9bXB+16dp/D4fD5Oxw7eLCh6ebIatLpzM7J6VJwm7YBJo7jTzy3YPHL88Vk4Y9GYWlmn/sGFw994D9ucUPH3Nz/mvd00nLqGhqXrFhtnF0GE7xRu+mvHyj9L4Y5uvfsdV/xsPtHjckJdEy18I1r/7zt75/rM1AtlnYrTDIPen5XVaf25QVynaRNtyCAZAsFsixdv3rpiw1/fWXeE+tWLo2keDDlxOmPebxqg2R1YrE4kjhJ1f/JdZ7YZSoqfcGiIOzetnnR83NPHk3hVCifP2vkuIlaTUsNS8XB0kmS3UQiigEQbRFE0c55c9hUFgoiodA7f1z8zea/q39k5ISJuMJhucZir27lekUlr2K0deVamWTjWXGqS4yyLH38/vLdX6s9fSEnt2P/+6xYlrNWHHQScXA8f/hYadJyvrX36XxJv4F2+Wj18kvfn1N585ARD2ioIlUsncqyLZ/UgwXXBuS3PxfFoudF6ve4T/F4WKbim0kdPwcpD/NNJ8wSa071Byl2KwlEQVjz7p8WL1lOqhh49Rv4Y5wgzJ7TWioOURR5nidJEsMkn0fJGUxzp//o+tELjqx2sqEL1dulax8oPwsTVmjeTan52PPa6qpdW0tGT0qeJtvj9RX27qO+pdGG1eECDB0DAET5W801ZK6BKX2Du7hKCp0HEgcAkPmoWHeQKV3MXVoDZLN2tOqEEZp/mXpi3rZ+9TeVW3Z7FfXVXItKLG05AAAMzWR1yI6wySaisijU7BJqdgEAAEYA2SKfoB4YoXnXBasj5q2pof78qdK7BwxMemf3nqankrK65WBZBgAQ4lMJYEkHZQAAaK5ZHJq7lTgnjx5Sc1vXgtv01KIG67sVGgDQxEKLbjKPKE8CAGRZ5vSl4rhySdWJkxase1jectA0AIARSFnKtBVaiicBACzL6FyvD9ZUqbnNn9VBTy1qsFocNEMDAGSACaJ9vVjaiHBuoMKXk5SoOjcxQZIYZu6fD07LAQDg0mMgkQIhzglULBGkEZaLo2Wax4u2OEHMQMKsGwBA69675e+QpeY2nuPMDp6yvFtpaTlY3o6OLM3Ishx33uiZx8bp0rWbmtss2DUJreVIeAUyA1GURIADI8YchXeoOt2ssV7tRm3NWD6VZZq7ZJq32v9mKi2ucwM29t374yFqbquuqtBZUVIsF0es+cOK8hnVcnAtvaS2JdkEgbzORfeoOpm7/NpVPRWpwWpxcBwbH0ZRt1xeSTsYsVkcOsccY6dMU7k/9vJ5c1fdgPVrK7IsMwzr8XhCLMmz6ZeaU4lorFnr2tbr43QtuP3BMaoOp41R0etXLmquSCUQOn6WYTweT5DyNtTYK5GNHq5HesR/oLW2HARBPjP/RYJQFUV76tgR8/ItJ4DgbIi7iRgps7oVKdFyaBlzYBj2y3m/7alungIAOLB3p4ZaUgVCyxF3E7FiRokj8ToactTgOD7rmWeHP/gzlfc31tedPn401Vo0AKNboWkAACuRQAYgUzxh8ZZDEAQhxRzn2bmBpxe89KN+A9Q/sn3zV5Ily5YQxBH/tiSAcTLhxDJkiSUujpSmKgRJ/nTMhEkzZ/lSObw9Eg7v+qdFmdRhiKOlV2Ykp9OhShxkVjd310GJf0o8RV3bkfQpB+n19RzV9kr0yj9lMXkOcn+vsRje2uvRlQeF2I1bP8LKJFDn5MAJomfvPoOKfzLswVEdslPOylry6ceWJdCC0nI0/wZZ0QkIyGuYZFY3Z+4dksBy9edFVvuhUqzgBAAU9ima9+LCdm9wELjH7c7Kzu3SrUBNfHm7lF+7utOqZgNAmso2CwLyhAVz5NzzC3/hz+IDH1lgGk+ti5Xv1VYYIzsBAIFApzv79jfSyDYIAr9m2ZsWzGATwJjKxppbRbji8N0+wl84OjEkxgh3YMBThE/LSWyi7OAlHAAgCCa69TZ9uNbiRNgQxJGIeGAlmDvl2w5imsFwd5cUZg0JWLH5RUTBrM/6wJ6d20u+MKlwJWC0HIlVexGmOBy4q52LhJbs24kmUBBNmXydPXVi7XtvWZ80C4I4Em4iuN0KF7rWzsUmLUudjJxoOYwXx/dnTi39v/+BckQcBHEIPB/vm1mpnW/XMqJXtopMY9srTPA0c+OkhqIS7tGk51GmytGD+5b8YZH+6DJtwIm4YRmG8JMs1G5FZJpqdy3M6jPJFegjCxxde5y6ul1boreEyg0cc8iSVPLZxi83fgQxyx4ccdA04/NnMVAHpAAAiYuGzqzXX07iRYwaczTU3Vjz7pJzp5NnozAVWC0HDVp8AxkA09Kt6B9zCAK/Y0vJlxs/tMM5AnDEEfegZ8zCbMucXBZ57d2KIPAH9uws2bQhWFtjlGE6gSQOJgZafEekw6YpFdQTbzlYjnM5tXSU1RXl3+3esXfHtnBTY/K7LQTagLT5B8lJOvS2n7inozO3F+4OCNEqtuGiLFh9JBQbX5KNMS6nqiSQsizX3bhRdvXSxbOnT504VlNZbrKBGoHVrbS4OkSnn9AhDsyRc/fj/sLRoGXXqMTHmk7+JVZ5QL+R6okPSBkmdqBkz+Hv9ijdRlMxnuci4VCwtibVsA8owBxzgJaVbs1k3/WIv9fYtlccpDcwcJ7Ihtg604OzE8S9eQzDXDY5D5PFwNmwmvDq6BmTYoTb37u9WG3M0aFomuZiU0WWAS8RIBPPKYMjDkM86M7sQszRfsPjzL3DsghERnbKAAOZePwlpJaDNkAcbYO1bv4vB2F27ooEraHFqOUwBLo1UlD7mEOgFP0BQiwoW5V0MLEIkHlno8IRB8cy8VUMPWMOgarlGtrf9aU5oEsDrTtWkDgMQZIkluWAvpYDANBwfOVNK6sAADZ4JnKxRE+xKZEQBx3LNHFAy4PA0LTL5dIZ0iFQtbW7Fvp7jXN37u9w+sXYjVjlQapsN7BwJZNtbTkybUAKTRwsQwOQw+leXpG4aPj8pvD5TYZYpYFE45d54oCWmCu+QSEDdsy2disZlCouDjxx0DQAgJdxSU7vzHHxMbUkiTyXBh7xlID2h0m4Oug0bzzi6/Usw5hxXChcoImjdYMC1GBB/TCiC7Tx3GQS8FqOhAdd39obdBiZAJk4GgV2EAcrwIxB14sM4hOuTEpcnABet9LiMmLTOZKUlQgJYEBHtic7A7HlMGB5BToJZaNuxUhaV+3TOcyYadmxwmSc7xzAdZ83/6Ci5ZBFXmJbU31Lgqq/hCxLbZ+KX1LzoMRF2kaKyMpHRbUuybIZ2HJAEwfPcaIo4jiuZmFWiAWFst2pViELDJX6UwCAWMV+lXe2SSKIBqSGwrEMaLNwlY60CebIwJYDpjjijqO0Xl5JGJ95YWAAYrcCWjzotOSsYkw/y84kGoTmg3P0n6RhQ2CKIz5h4SVi841iiGYYAprKGkwsRkGs3UAYlhHNyekDF5jiaKyvh1i7gTQGTT80CQowxVFh/nEy1lCWKS9yE1BbjoaGmspKiAYYgiSJF86egW2FKUCOwjq0b0+6x8icKS214KBGKEAWR2V5+ekTJ+DaoIemxsZD3ypuq093cI/HC9eCiuvX8zp3zgkE4JqhASoaLflsY4zKkDnXvwNfHLIsX7lwweVydcnPT6PzV2qrq0r+9mkkpD2Xvv3BcgN28U7mFxQMHn5/we3dYRuShEgodPzwwXOnTlpzIg5EbCSOOB2ycwp69Ah0zPN4vQ6rdsqrgWHpSFOourK8trra+kzTULCdOBD2wUafJsJuIHEgFEHiQCiCxIFQBIkDoQgSB0IRJA6EIkgcCEWQOBCKIHEgFEHiQCiCxIFQBIkDoQgSB0IRJA6EIkgcCEWQOBCKIHEgFEHiQCiCxIFQBIkDoQgSB0IRJA6EIkgcCEX+H51DwAdB+IplAAAAAElFTkSuQmCC">
+<title>DRINK LOG</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#111214}
+  body{margin:0;background:#111214;color:#f2efe8;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    touch-action:manipulation;
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+  input,textarea,select{font-family:inherit;color:#f2efe8;background:#1d1e21;border:none;border-radius:12px;
+    padding:11px 13px;font-size:15px;outline:none;width:100%}
+  input:focus,textarea:focus,select:focus{background:#232428}
+  .wrap{max-width:480px;margin:0 auto;padding:22px 20px 10px}
+  .view{display:none}.view.on{display:block}
+
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:baseline}
+  .logo{font-size:13px;font-weight:800;letter-spacing:.32em}
+  .logo small{font-size:10px;font-weight:600;letter-spacing:.1em;opacity:.4;margin-left:8px}
+  .datenav{display:flex;align-items:center;gap:2px}
+  .datenav .d{font-size:12px;letter-spacing:.14em;opacity:.75;min-width:118px;text-align:center}
+  .datenav button{width:36px;height:36px;font-size:18px;opacity:.7;padding:0}
+  .datenav button:disabled{opacity:.18;cursor:default}
+  .backtoday{display:none;margin:2px auto 0;font-size:11px;letter-spacing:.14em;opacity:.55;padding:6px 12px}
+  .backtoday.on{display:block}
+
+  /* hero */
+  .hero{margin:26px 0 4px;display:flex;align-items:baseline;gap:10px}
+  .tot{font-size:72px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+  .unit{font-size:14px;opacity:.6;line-height:1.5}
+  .alc{margin-left:auto;text-align:right;font-size:11px;line-height:1.8;opacity:.75;letter-spacing:.06em}
+  .alc b{font-size:19px;font-weight:700;opacity:1;font-variant-numeric:tabular-nums}
+  .undo{font-size:11px;letter-spacing:.12em;display:none;padding:6px 2px}
+  .undo.on{display:inline-block;opacity:.55}
+
+  /* drink grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 4px;margin-top:14px}
+  .gridtools{display:flex;justify-content:flex-end;align-items:center;margin-top:20px;min-height:36px}
+  .orderbtn{padding:8px 16px;border-radius:999px;background:#232428;font-size:12px;
+    font-weight:700;letter-spacing:.12em;min-height:36px}
+  .orderbar{display:none;align-items:center;gap:6px;width:100%}
+  .orderbar .hint{font-size:12px;opacity:.65;letter-spacing:.06em;margin-right:auto;white-space:nowrap;
+    min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .resetorder{font-size:12px;letter-spacing:.08em;color:#e9c87e;padding:8px 10px;font-weight:700;white-space:nowrap}
+  .donebtn{padding:9px 20px;border-radius:999px;background:#f2efe8;color:#111214;
+    font-size:13px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+  #view-today.ordermode .gridtools{position:sticky;top:10px;z-index:25;
+    background:rgba(35,36,40,.97);border-radius:999px;padding:6px 6px 6px 16px;
+    box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  #view-today.ordermode .orderbtn{display:none}
+  #view-today.ordermode .orderbar{display:flex}
+  .grid.ordermode .addcell{display:none}
+  /* vertical swipe always scrolls, even in reorder mode; a drag only
+     starts after a long press, and only the grabbed cell locks touch */
+  .cell .tap{touch-action:pan-y}
+  .grid.ordermode .cell .tap{cursor:grab}
+  .cell.dragging{touch-action:none}
+  @keyframes jiggle{0%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}100%{transform:rotate(-.7deg)}}
+  .grid.ordermode .cell:not(.dragging) svg.ic{animation:jiggle .28s ease-in-out infinite}
+  .grid.ordermode .cell:nth-child(even):not(.dragging) svg.ic{animation-delay:-.14s}
+  @media (prefers-reduced-motion:reduce){
+    .grid.ordermode .cell svg.ic{animation:none}}
+  .cell.dragging{position:relative;z-index:12}
+  .cell.dragging .tap{background:#26272c;border-radius:18px;cursor:grabbing;
+    box-shadow:0 14px 30px rgba(0,0,0,.55)}
+  .cell.dragging .tap:active{transform:none}
+  .mrow.newflash{animation:newflash 1.6s ease-out;border-radius:16px}
+  @keyframes newflash{0%{background:#2c2a20}100%{background:transparent}}
+  .cell{text-align:center;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:2px 0 0}
+  .cell .tap{display:block;width:100%;padding:0;transition:transform .08s}
+  .cell .tap:active{transform:scale(.92)}
+  svg.ic{width:54px;height:54px;display:block;margin:0 auto}
+  .nm{font-size:12px;font-weight:700;margin-top:5px;line-height:1.3;min-height:31px;
+    display:flex;align-items:center;justify-content:center}
+  .nm span{display:block;white-space:nowrap;text-align:center}
+  .nm.long{font-size:11px}
+  .nm.xlong{font-size:10px}
+  .nm.xxlong{font-size:9px}
+  .nm.xxxlong{font-size:8px}
+  .sb{font-size:10px;opacity:.5;white-space:nowrap;margin-top:2px;letter-spacing:.04em}
+  .badge{position:absolute;top:-4px;right:calc(50% - 35px);min-width:23px;height:23px;padding:0 6px;
+    border-radius:999px;color:#fff;font-size:13px;font-weight:800;display:none;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;pointer-events:none}
+  .cell.has .badge{display:flex}
+  .plusic{width:54px;height:54px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:200;opacity:.45}
+
+  /* memo + entries */
+  .sec{margin-top:36px}
+  .sec h2{font-size:11px;font-weight:700;letter-spacing:.28em;opacity:.5;margin:0 0 12px}
+  .sechead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sechead h2{margin:0}
+  .pngbtn{padding:8px 18px;border-radius:999px;background:#232428;font-size:12px;
+    font-weight:800;letter-spacing:.18em;min-height:36px}
+  .pngbtn:disabled{opacity:.3;cursor:default}
+  .pngprev{width:100%;display:block;border-radius:18px;background:#111214}
+  .placerow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .plabel{font-size:12px;font-weight:700;letter-spacing:.1em;opacity:.65;width:44px;flex:none}
+  .placerow input{flex:1;min-width:0}
+  .pdel{width:36px;height:36px;font-size:18px;opacity:.5;padding:0;flex:none}
+  .addplace{font-size:12px;letter-spacing:.1em;opacity:.6;padding:8px 2px}
+  .entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:7px 2px}
+  .entry svg.ic{width:38px;height:38px;margin:0;flex:none}
+  .entry .en{font-size:14px;font-weight:700}
+  .entry .es{font-size:11px;opacity:.5;margin-top:2px;letter-spacing:.03em}
+  .entry .em{font-size:12px;opacity:.8;margin-top:3px}
+  .entry .eg{margin-left:auto;font-size:13px;opacity:.75;font-variant-numeric:tabular-nums;flex:none}
+  .empty{font-size:13px;opacity:.4;text-align:center;padding:14px 0 4px;letter-spacing:.08em}
+
+  /* calendar */
+  .calnav{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+  .calnav .m{font-size:20px;font-weight:200;letter-spacing:.14em}
+  .calnav button{width:44px;height:44px;font-size:20px;opacity:.7;padding:0}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;margin-top:14px}
+  .cal .wd{text-align:center;font-size:10px;letter-spacing:.1em;opacity:.45;padding:4px 0}
+  .cal .wd.sun{color:#e08a7a;opacity:.8}.cal .wd.sat{color:#8ab4e0;opacity:.8}
+  .day{position:relative;text-align:center;padding:6px 0 5px;border-radius:14px;min-height:76px}
+  .day .dic{width:24px;height:24px;display:block;margin:2px auto 0}
+  .day .dicsp{height:26px}
+  .day .dn{font-size:15px;font-variant-numeric:tabular-nums}
+  .day.dim{opacity:.25}.day.future{opacity:.25;cursor:default}
+  .day.today .dn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:50%;background:#f2efe8;color:#111214;font-weight:800}
+  .day .dc{font-size:9px;opacity:.65;margin-top:2px;font-variant-numeric:tabular-nums;
+    min-height:12px;white-space:nowrap;overflow:hidden}
+  .day.has{background:#1a1b1e}
+  .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;text-align:center}
+  .sum .v{font-size:24px;font-weight:200;font-variant-numeric:tabular-nums}
+  .sum .v small{font-size:11px;opacity:.55}
+  .sum .k{font-size:10px;opacity:.5;margin-top:4px;letter-spacing:.08em}
+  .rank{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:11px 2px}
+  .rank .r{font-size:20px;font-weight:200;width:22px;flex:none;text-align:center;font-variant-numeric:tabular-nums}
+  .rank:first-of-type .r{color:#e9c87e;font-weight:700}
+  .rank .rd{font-size:14px;font-weight:700}
+  .rank .rb{font-size:11px;opacity:.5;margin-top:3px;line-height:1.5}
+  .rank .rg{margin-left:auto;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+  .rank .rg b{font-size:16px}
+  .rank .rg span{display:block;font-size:10px;opacity:.5;margin-top:2px}
+
+  /* settings */
+  .setrow{display:flex;align-items:center;gap:12px;padding:10px 2px}
+  .setrow .sl{font-size:14px}
+  .setrow .ss{font-size:11px;opacity:.5;margin-top:3px;line-height:1.5}
+  .setrow select{width:auto;margin-left:auto;padding:9px 12px}
+  .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 2px}
+  .mrow svg.ic{width:40px;height:40px;margin:0;flex:none}
+  .medit{display:flex;align-items:center;gap:12px;text-align:left;padding:0;flex:1;min-width:0}
+  .mgenre{font-size:11px;font-weight:700;letter-spacing:.3em;opacity:.45;margin:22px 0 4px 2px}
+  .mgenre:first-child{margin-top:2px}
+  .mrow .mn{font-size:14px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .mrow .ms{font-size:11px;opacity:.5;margin-top:2px}
+  .mrow.hidden-drink{opacity:.35}
+  .vis{margin-left:auto;font-size:11px;letter-spacing:.1em;padding:8px 14px;border-radius:999px;
+    background:#232428;flex:none;min-height:36px}
+  .vis.off{background:none;opacity:.5}
+  .editbox{background:#17181b;border-radius:18px;padding:16px;margin:4px 0 14px;display:none}
+  .editbox.on{display:block}
+  .frow{display:flex;gap:10px;margin-top:10px}
+  .frow label{flex:1;font-size:10px;letter-spacing:.12em;opacity:.6}
+  .frow label input,.frow label select{margin-top:6px}
+  .btnrow{display:flex;gap:10px;margin-top:16px}
+  .btn{flex:1;padding:13px 0;border-radius:999px;background:#f2efe8;color:#111214;
+    font-size:13px;font-weight:800;letter-spacing:.1em}
+  .btn.ghost{background:#232428;color:#f2efe8}
+  .btn.danger{background:none;color:#e08a7a}
+  .iconpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+  .iconpick button{padding:6px 0;border-radius:14px;position:relative}
+  .iconpick button svg.ic{width:44px;height:44px}
+  .iconpick button.sel{background:#e9c87e;box-shadow:inset 0 0 0 3px #fff}
+  .iconpick button.sel::after{content:"✓";position:absolute;top:2px;right:2px;
+    width:20px;height:20px;border-radius:50%;background:#111214;color:#fff;
+    font-size:13px;font-weight:800;line-height:20px;text-align:center}
+  .swatches{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .swatches button{width:36px;height:36px;border-radius:50%;padding:0;opacity:.45}
+  .swatches button.sel{opacity:1;transform:scale(1.15)}
+  .note{font-size:11px;opacity:.45;line-height:1.7;margin-top:10px}
+
+  /* today totals bar (appears once the hero scrolls away) */
+  .todaybar{position:fixed;top:0;left:0;right:0;z-index:28;pointer-events:none;
+    background:rgba(17,18,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transform:translateY(-110%);transition:transform .2s ease-out}
+  .todaybar.on{transform:none}
+  .todaybar .in{max-width:480px;margin:0 auto;display:flex;align-items:baseline;gap:9px;
+    padding:calc(11px + env(safe-area-inset-top,0px)) 20px 11px;
+    font-size:13px;letter-spacing:.06em;color:rgba(242,239,232,.75)}
+  .todaybar .in b{font-size:21px;font-weight:800;color:#f2efe8;font-variant-numeric:tabular-nums}
+  .todaybar .in .g{font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.todaybar{transition:none}}
+
+  /* search */
+  .searchbox{margin-top:22px}
+  .srow{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:12px 2px}
+  .srow .sd{font-size:14px;font-weight:700}
+  .srow .sp{font-size:12px;color:#e9c87e;margin-top:3px;line-height:1.5}
+  .srow .sb2{font-size:11px;opacity:.55;margin-top:3px;line-height:1.6}
+  .srow .sg{margin-left:auto;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+  .srow .sg b{font-size:16px}
+  .srow .sg span{display:block;font-size:10px;opacity:.5;margin-top:2px}
+
+  /* settings search */
+  .mastersearch{margin-bottom:6px}
+
+  /* bottom nav */
+  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(17,18,20,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:30}
+  nav .in{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
+  nav button{flex:1;padding:12px 0 10px;font-size:11px;letter-spacing:.24em;opacity:.45;position:relative}
+  nav button.on{opacity:1;font-weight:800}
+  nav button.on::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    width:4px;height:4px;border-radius:50%;background:#e9c87e}
+
+  /* toast (quick undo after recording) */
+  .toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#26272c;border-radius:999px;z-index:35;
+    display:none;align-items:center;gap:6px;padding:8px 10px 8px 20px;width:max-content;max-width:calc(100vw - 32px);
+    font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .toast.on{display:flex;animation:toastup .18s ease-out}
+  @keyframes toastup{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  .toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast button{color:#e9c87e;font-weight:800;font-size:13px;padding:6px 12px;flex:none}
+
+  /* adjust sheet */
+  .sheetwrap{position:fixed;inset:0;z-index:40;display:none}
+  .sheetwrap.on{display:block}
+  .sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1d20;border-radius:24px 24px 0 0;
+    max-height:92vh;overflow-y:auto;
+    padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet .in{max-width:440px;margin:0 auto}
+  .sheet .sh{display:flex;align-items:center;gap:12px}
+  .sheet .sh svg.ic{width:44px;height:44px;margin:0}
+  .sheet .st{font-size:16px;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .sheet .sg{font-size:12px;opacity:.6;margin-top:2px;font-variant-numeric:tabular-nums}
+  .sheet .close{margin-left:auto;width:40px;height:40px;font-size:18px;opacity:.6;padding:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chips .lab{width:100%;font-size:10px;letter-spacing:.2em;opacity:.5;margin-bottom:-2px}
+  .chip{padding:10px 16px;border-radius:999px;background:#26272c;font-size:13px;font-weight:700;min-height:40px}
+  .chip small{font-weight:400;opacity:.55;margin-left:5px;font-size:11px}
+  .chip.sel{background:#f2efe8;color:#111214}
+  .chip.sel small{opacity:.6}
+  .sheet input.memo{margin-top:16px}
+  .sheet .del{width:100%;margin-top:8px;color:#e08a7a;font-size:12px;letter-spacing:.12em;padding:10px 0}
+  .dlgmsg{font-size:14px;line-height:1.8;margin-top:6px}
+  .dlgmsg b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<!-- ===== geometric drink icons (vessel + liquid only, translucent) ===== -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-mug" viewBox="0 0 64 64">
+  <path d="M46 25h3a8 8 0 0 1 0 16h-3.6" fill="none" stroke="#aebfca" stroke-width="5"/>
+  <path d="M16 19h31l-2.5 34a4 4 0 0 1-4 3.7h-18a4 4 0 0 1-4-3.7Z" fill="#cfe3ea" opacity=".55"/>
+  <path d="M17.8 30h27.4l-1.7 22.5H19.5Z" fill="#f0a832" opacity=".85"/>
+  <path d="M17.8 30h27.4l-.5 6H18.3Z" fill="#f7c65c" opacity=".9"/>
+  <path d="M16.5 20h30v7.5h-30Z" fill="#fff"/>
+  <circle cx="19.5" cy="19" r="4.6" fill="#fff"/>
+  <circle cx="25.5" cy="15.5" r="6" fill="#fff"/>
+  <circle cx="33" cy="13.8" r="6.8" fill="#fff"/>
+  <circle cx="40" cy="15.8" r="5.4" fill="#fff"/>
+  <circle cx="45" cy="19.5" r="3.8" fill="#fff"/>
+  <circle cx="23.5" cy="28.5" r="2.6" fill="#fff"/>
+  <circle cx="28" cy="19" r="1.3" fill="#f0e8d8"/><circle cx="36" cy="17" r="1" fill="#f0e8d8"/>
+  <path d="M25 38v13M32 38v13M39 38v13" stroke="#fff" stroke-width="2" opacity=".4"/>
+  <circle cx="28.5" cy="45" r="1.8" fill="#fff" opacity=".85"/><circle cx="36" cy="40" r="1.4" fill="#fff" opacity=".85"/>
+</symbol>
+<symbol id="i-can" viewBox="0 0 64 64">
+  <path d="M20 9h24v45a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z" fill="#e9a83e" opacity=".94"/>
+  <path d="M20 42h24v12a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z" fill="#d98a2e" opacity=".55"/>
+  <path d="M20 9.5h24V19H20Z" fill="#fff"/>
+  <circle cx="24" cy="19" r="3.4" fill="#fff"/><circle cx="30" cy="20.5" r="4" fill="#fff"/>
+  <circle cx="36.5" cy="20" r="3.7" fill="#fff"/><circle cx="41" cy="18.5" r="2.6" fill="#fff"/>
+  <circle cx="28" cy="24" r="1.8" fill="#fff"/>
+  <ellipse cx="32" cy="9" rx="12" ry="3.2" fill="#c9d4da"/>
+  <circle cx="27" cy="35" r="1.8" fill="#fff" opacity=".85"/><circle cx="36" cy="43" r="1.4" fill="#fff" opacity=".85"/>
+  <circle cx="38.5" cy="32" r="1.2" fill="#fff" opacity=".8"/><circle cx="28" cy="50" r="1.3" fill="#fff" opacity=".8"/>
+</symbol>
+<symbol id="i-lemonsour" viewBox="0 0 64 64">
+  <circle cx="16" cy="17" r="8.5" fill="#f7c948"/><circle cx="16" cy="17" r="6" fill="#fbe3a1"/>
+  <path d="M16 11v12M10 17h12" stroke="#fff" stroke-width="1.6"/>
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#f2d54e" opacity=".82"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#f7e27e" opacity=".9"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-sour" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 29h25.4L42 53.5H21Z" fill="#bfe6ea" opacity=".55"/>
+  <path d="M18.8 29h25.4l-.4 5H19.2Z" fill="#e6f6f8" opacity=".85"/>
+  <rect x="24" y="36" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".9"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".7"/>
+  <circle cx="26" cy="50" r="1.7" fill="#fff" opacity=".95"/><circle cx="38" cy="39" r="1.4" fill="#fff" opacity=".95"/>
+  <circle cx="34" cy="47" r="1.2" fill="#fff" opacity=".9"/><circle cx="28" cy="33" r="1.1" fill="#fff" opacity=".9"/>
+  <circle cx="40" cy="51" r="1.1" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-cansour" viewBox="0 0 64 64">
+  <path d="M20 9h24v45a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z" fill="#eef1f2"/>
+  <path d="M38 9h6v45a4 4 0 0 1-4 4h-2Z" fill="#cfd8dc" opacity=".7"/>
+  <ellipse cx="32" cy="9" rx="12" ry="3.2" fill="#b9c6cc"/>
+  <path d="M20 13h24v7H20Z" fill="#63c7a8"/>
+  <path d="M20 48h24v6a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z" fill="#2f9e7e"/>
+  <circle cx="32" cy="34" r="8" fill="#f6e27a"/><circle cx="32" cy="34" r="5.5" fill="#fbeeb0"/>
+  <path d="M32 28.5v11M26.5 34h11" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="24" cy="27" r="1.6" fill="#63c7a8" opacity=".8"/><circle cx="40" cy="28" r="1.3" fill="#63c7a8" opacity=".8"/>
+  <circle cx="25" cy="43" r="1.3" fill="#63c7a8" opacity=".7"/><circle cx="39" cy="42" r="1.6" fill="#63c7a8" opacity=".7"/>
+  <path d="M24.5 13v41" stroke="#fff" stroke-width="3" opacity=".55"/>
+</symbol>
+<symbol id="i-ochoko" viewBox="0 0 64 64">
+  <path d="M12 25a20 20 0 0 0 40 0Z" fill="#33567d" opacity=".94"/>
+  <ellipse cx="32" cy="25" rx="20" ry="5" fill="#bfe3ea"/>
+  <ellipse cx="32" cy="25" rx="12" ry="2.8" fill="#eef8fa"/>
+  <path d="M25 47h14l1.5 4h-17Z" fill="#24425f"/>
+</symbol>
+<symbol id="i-tokkuri" viewBox="0 0 64 64">
+  <path d="M24 7h9l1.6 11c6.2 3.2 9.9 8.8 9.9 15.8a16 16 0 0 1-32 0c0-7 3.7-12.6 9.9-15.8Z" fill="#3a6a96" opacity=".92"/>
+  <path d="M13.4 39a16 16 0 0 0 30.2 0Z" fill="#bfe3ea" opacity=".55"/>
+  <ellipse cx="28.5" cy="7" rx="4.5" ry="1.8" fill="#24425f"/>
+  <path d="M40 47a9 9 0 0 0 18 0Z" fill="#33567d"/>
+  <ellipse cx="49" cy="47" rx="9" ry="2.4" fill="#bfe3ea"/>
+</symbol>
+<symbol id="i-high" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#e9bd7d" opacity=".68"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#f2d09a" opacity=".85"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="38" r="1.3" fill="#fff" opacity=".9"/><circle cx="33" cy="20" r="1.1" fill="#fff" opacity=".8"/>
+</symbol>
+<symbol id="i-wine" viewBox="0 0 64 64">
+  <path d="M18 8h28c0 13-5.5 21-14 21S18 21 18 8Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M20.5 16h23c-.2 8-4.7 12.5-11.5 12.5S20.7 24 20.5 16Z" fill="#a8324c" opacity=".9"/>
+  <path d="M32 29.5V54" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M20 54h24" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-hoppy" viewBox="0 0 64 64">
+  <path d="M14 20h7v2l6 6v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V28l6-6Z" fill="#8a5a2e" opacity=".94"/>
+  <ellipse cx="17.5" cy="20" rx="3.5" ry="1.4" fill="#4a2e14"/>
+  <path d="M8 38h19v14H8Z" fill="#f4ead2"/>
+  <path d="M8 38h19v4.5H8Z" fill="#c8401f"/>
+  <circle cx="17.5" cy="47" r="3.6" fill="#e9a83e"/>
+  <path d="M33 34h24l-2.2 20.4a4 4 0 0 1-4 3.6H39.2a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".8"/>
+  <path d="M34.6 43h20.8L54 54.5H36Z" fill="#bfe3ea" opacity=".75"/>
+  <rect x="40" y="40" width="11" height="11" transform="rotate(14 45.5 45.5)" fill="#eaf6fa" opacity=".95"/>
+</symbol>
+<symbol id="i-greentea" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#6fae5e" opacity=".82"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#93c47f" opacity=".9"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="38" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-coke" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#4a2c1c" opacity=".9"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#7a4a2c" opacity=".9"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".8"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".55"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".85"/><circle cx="38" cy="38" r="1.3" fill="#fff" opacity=".85"/>
+</symbol>
+<symbol id="i-shochu" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#bfe3ea" opacity=".65"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-whitewine" viewBox="0 0 64 64">
+  <path d="M18 8h28c0 13-5.5 21-14 21S18 21 18 8Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M20.5 16h23c-.2 8-4.7 12.5-11.5 12.5S20.7 24 20.5 16Z" fill="#e8d98a" opacity=".9"/>
+  <path d="M32 29.5V54" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M20 54h24" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-cocktail" viewBox="0 0 64 64">
+  <path d="M12 12h40L32 36Z" fill="#dfe9ec" opacity=".5"/>
+  <path d="M17.5 18h29L32 35.4Z" fill="#e86a8a" opacity=".88"/>
+  <path d="M17.5 18h29l-3.4 4.4H20.9Z" fill="#f29ab2" opacity=".9"/>
+  <path d="M32 36v16" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M20 56h24" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-shot" viewBox="0 0 64 64">
+  <path d="M20 20h24l-2.6 30a4 4 0 0 1-4 3.6h-10.8a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M21.4 28h21.2L41 45H23Z" fill="#e9a83e" opacity=".9"/>
+  <path d="M22.6 45h18.8l-.8 8H23.4Z" fill="#cfe3ea" opacity=".8"/>
+  <path d="M25 24v24" stroke="#fff" stroke-width="2.6" opacity=".55"/>
+</symbol>
+<symbol id="i-bottlebeer" viewBox="0 0 64 64">
+  <path d="M19 8h6v13l6 7v26a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V28l6-7Z" fill="#7a4a22" opacity=".95"/>
+  <path d="M18.5 4h7v5h-7Z" fill="#e9c87e"/>
+  <path d="M13 36h18v16H13Z" fill="#f4ead2"/>
+  <path d="M13 36h18v5H13Z" fill="#c8401f"/>
+  <circle cx="22" cy="46" r="4" fill="#e9a83e"/>
+  <path d="M38 40h17l-1.6 14.4a4 4 0 0 1-4 3.6h-5.8a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".8"/>
+  <path d="M39.4 47h14.2L52.6 54.5H40.4Z" fill="#f0a832" opacity=".9"/>
+  <path d="M38.5 40h16v5h-16Z" fill="#fff"/>
+  <circle cx="40.5" cy="39.5" r="3" fill="#fff"/><circle cx="45" cy="37.8" r="3.9" fill="#fff"/>
+  <circle cx="50" cy="38.8" r="3.3" fill="#fff"/><circle cx="53.5" cy="40" r="2.4" fill="#fff"/>
+  <circle cx="43.5" cy="45.5" r="1.7" fill="#fff"/>
+</symbol>
+<symbol id="i-nonal" viewBox="0 0 64 64">
+  <path d="M46 25h3a8 8 0 0 1 0 16h-3.6" fill="none" stroke="#aebfca" stroke-width="5"/>
+  <path d="M16 19h31l-2.5 34a4 4 0 0 1-4 3.7h-18a4 4 0 0 1-4-3.7Z" fill="#cfe3ea" opacity=".55"/>
+  <path d="M17.8 30h27.4l-1.7 22.5H19.5Z" fill="#f2c66d" opacity=".7"/>
+  <path d="M16.5 20h30v7.5h-30Z" fill="#fff"/>
+  <circle cx="19.5" cy="19" r="4.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="6" fill="#fff"/>
+  <circle cx="33" cy="13.8" r="6.8" fill="#fff"/><circle cx="40" cy="15.8" r="5.4" fill="#fff"/>
+  <circle cx="45" cy="19.5" r="3.8" fill="#fff"/><circle cx="23.5" cy="28.5" r="2.6" fill="#fff"/>
+  <circle cx="47" cy="47" r="10.5" fill="#2f7fc4"/>
+  <text x="47" y="52.5" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#fff">0</text>
+</symbol>
+<symbol id="i-whisky" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#c97a2e" opacity=".88"/>
+  <path d="M15.8 34h32.4l-.4 5H16.2Z" fill="#e09a4e" opacity=".9"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-ginsoda" viewBox="0 0 64 64">
+  <circle cx="17" cy="15" r="8" fill="#8fce5a"/><circle cx="17" cy="15" r="5.5" fill="#cdeeb0"/>
+  <path d="M17 9.5v11M11.5 15h11" stroke="#fff" stroke-width="1.5"/>
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 24h24l-1.8 29.5H21.8Z" fill="#dff2ee" opacity=".6"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".9"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".7"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".95"/><circle cx="38" cy="38" r="1.3" fill="#fff" opacity=".95"/>
+  <circle cx="33" cy="20" r="1.1" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-oolong" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#a5713d" opacity=".82"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#c08d52" opacity=".9"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="38" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-umeshu" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".45"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#d99a3a" opacity=".72"/>
+  <path d="M15.8 34h32.4l-.4 5H16.2Z" fill="#eab45e" opacity=".85"/>
+  <rect x="22" y="29" width="11" height="11" transform="rotate(16 27.5 34.5)" fill="#eaf6fa" opacity=".8"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+  <circle cx="37" cy="44" r="7.5" fill="#7fae3e"/>
+  <circle cx="34" cy="41" r="2.4" fill="#b5d97a"/>
+</symbol>
+<symbol id="i-makgeolli" viewBox="0 0 64 64">
+  <path d="M10 29h44l-4 22a6 6 0 0 1-6 5H20a6 6 0 0 1-6-5Z" fill="#e0aa3e"/>
+  <path d="M40 29h14l-4 22a6 6 0 0 1-6 5h-4Z" fill="#c08a2a" opacity=".85"/>
+  <path d="M17 33l-1.6 17" stroke="#f2d98a" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="32" cy="29" rx="22" ry="5" fill="#f7f1de"/>
+  <ellipse cx="32" cy="29" rx="14" ry="3" fill="#fffaf0"/>
+</symbol>
+<symbol id="i-koreansoju" viewBox="0 0 64 64">
+  <path d="M27 10h10v8l5 7v29a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V25l5-7Z" fill="#2e9e5b" opacity=".95"/>
+  <path d="M27 5h10v6H27Z" fill="#d9e2e6"/>
+  <path d="M22 36h20v14H22Z" fill="#f4f7f2" opacity=".94"/>
+  <path d="M22 36h20v4H22Z" fill="#bfe3cc"/>
+  <path d="M29 12v5M28.5 21v12M28.5 51.5v3.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+</symbol>
+<symbol id="i-sparkling" viewBox="0 0 64 64">
+  <path d="M24 6h16c0 16-3.5 24-8 24S24 22 24 6Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M26 14h12c0 10-2.5 15-6 15S26 24 26 14Z" fill="#ecd98a" opacity=".92"/>
+  <circle cx="29" cy="24" r="1.5" fill="#fff" opacity=".95"/><circle cx="35" cy="19" r="1.2" fill="#fff" opacity=".95"/>
+  <circle cx="32" cy="16" r="1" fill="#fff" opacity=".9"/>
+  <path d="M32 30.5V54" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M21 54h22" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="i-blackbeer" viewBox="0 0 64 64">
+  <path d="M46 25h3a8 8 0 0 1 0 16h-3.6" fill="none" stroke="#aebfca" stroke-width="5"/>
+  <path d="M16 19h31l-2.5 34a4 4 0 0 1-4 3.7h-18a4 4 0 0 1-4-3.7Z" fill="#cfe3ea" opacity=".55"/>
+  <path d="M17.8 30h27.4l-1.7 22.5H19.5Z" fill="#33241a" opacity=".96"/>
+  <path d="M17.8 30h27.4l-.5 6H18.3Z" fill="#4a3423" opacity=".95"/>
+  <path d="M16.5 20h30v7.5h-30Z" fill="#f2e3c2"/>
+  <circle cx="19.5" cy="19" r="4.6" fill="#f2e3c2"/>
+  <circle cx="25.5" cy="15.5" r="6" fill="#f2e3c2"/>
+  <circle cx="33" cy="13.8" r="6.8" fill="#f2e3c2"/>
+  <circle cx="40" cy="15.8" r="5.4" fill="#f2e3c2"/>
+  <circle cx="45" cy="19.5" r="3.8" fill="#f2e3c2"/>
+  <circle cx="23.5" cy="28.5" r="2.6" fill="#f2e3c2"/>
+  <circle cx="28" cy="19" r="1.3" fill="#e0cfa8"/><circle cx="36" cy="17" r="1" fill="#e0cfa8"/>
+  <circle cx="28.5" cy="45" r="1.8" fill="#f2e3c2" opacity=".8"/><circle cx="36" cy="40" r="1.4" fill="#f2e3c2" opacity=".8"/>
+</symbol>
+<symbol id="i-craftbeer" viewBox="0 0 64 64">
+  <path d="M18 6h28c0 14-4 23-10 27l-1 13h8v7H21v-7h8l-1-13C22 29 18 20 18 6Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M20.5 16h23c-.3 10-3.8 16.5-8.5 19.5h-6C24.3 32.5 20.8 26 20.5 16Z" fill="#a85a20" opacity=".92"/>
+  <path d="M20.5 16h23l-.3 5H20.8Z" fill="#c97a2e" opacity=".9"/>
+  <path d="M18.5 7h27v6h-27Z" fill="#f7ecd2"/>
+  <circle cx="21" cy="7" r="4" fill="#f7ecd2"/><circle cx="26.5" cy="5" r="5.2" fill="#f7ecd2"/>
+  <circle cx="33" cy="4.2" r="5.8" fill="#f7ecd2"/><circle cx="39.5" cy="5.4" r="4.6" fill="#f7ecd2"/>
+  <circle cx="44" cy="7.5" r="3.2" fill="#f7ecd2"/>
+  <circle cx="25" cy="13.5" r="2.2" fill="#f7ecd2"/>
+  <circle cx="30" cy="8" r="1.1" fill="#e6d9b8"/>
+  <circle cx="28" cy="27" r="1.6" fill="#fff" opacity=".85"/><circle cx="36" cy="22" r="1.3" fill="#fff" opacity=".85"/>
+</symbol>
+<symbol id="i-grapefruit" viewBox="0 0 64 64">
+  <circle cx="16" cy="17" r="8.5" fill="#f28ba8"/><circle cx="16" cy="17" r="6" fill="#fbd0d8"/>
+  <path d="M16 11v12M10 17h12" stroke="#fff" stroke-width="1.6"/>
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#f9d976" opacity=".8"/>
+  <path d="M19.6 42h23.8L42 53.5H21Z" fill="#f4a9a0" opacity=".65"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#fbe3a1" opacity=".9"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-lactic" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 30h25.4L42 53.5H21Z" fill="#f4f6f2" opacity=".96"/>
+  <path d="M18.8 30h25.4l-.4 5H19.2Z" fill="#ffffff" opacity=".95"/>
+  <rect x="24" y="36" width="10" height="10" transform="rotate(18 29 42)" fill="#dceef2" opacity=".95"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#dceef2" opacity=".8"/>
+  <circle cx="27" cy="50" r="1.5" fill="#bfe3ea" opacity=".9"/><circle cx="38" cy="39" r="1.2" fill="#bfe3ea" opacity=".9"/>
+</symbol>
+<symbol id="i-gintonic" viewBox="0 0 64 64">
+  <circle cx="17" cy="15" r="8" fill="#8fce5a"/><circle cx="17" cy="15" r="5.5" fill="#cdeeb0"/>
+  <path d="M17 9.5v11M11.5 15h11" stroke="#fff" stroke-width="1.5"/>
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 24h24l-1.8 29.5H21.8Z" fill="#e2f2ee" opacity=".6"/>
+  <rect x="23" y="29" width="11" height="11" transform="rotate(16 28.5 34.5)" fill="#eaf6fa" opacity=".9"/>
+  <rect x="31" y="43" width="9" height="9" transform="rotate(-12 35.5 47.5)" fill="#eaf6fa" opacity=".7"/>
+  <circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".95"/><circle cx="40" cy="34" r="1.3" fill="#fff" opacity=".95"/>
+  <circle cx="33" cy="20" r="1.1" fill="#fff" opacity=".9"/><circle cx="27" cy="42" r="1.1" fill="#fff" opacity=".9"/>
+  <circle cx="41" cy="26" r="1" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-jasmine" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#ecd28f" opacity=".8"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#f6e3ae" opacity=".9"/>
+  <rect x="24" y="31" width="12" height="12" transform="rotate(16 30 37)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="30" y="44" width="9" height="9" transform="rotate(-12 34.5 48.5)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="26" cy="50" r="1.5" fill="#fff" opacity=".9"/><circle cx="38" cy="38" r="1.2" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-cassis" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 25h24l-1.8 28.5H21.8Z" fill="#f08a2e" opacity=".9"/>
+  <path d="M20.7 36h22.6l-1.1 17.5H21.8Z" fill="#d95f4e" opacity=".75"/>
+  <path d="M21.3 44h21.4l-.5 9.5H21.8Z" fill="#a8325e" opacity=".85"/>
+  <path d="M20 25h24l-.4 6H20.4Z" fill="#f7b95e" opacity=".92"/>
+  <rect x="24" y="29" width="11" height="11" transform="rotate(16 29.5 34.5)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="31" y="42" width="8" height="8" transform="rotate(-12 35 46)" fill="#eaf6fa" opacity=".55"/>
+</symbol>
+<symbol id="i-moscow" viewBox="0 0 64 64">
+  <circle cx="15" cy="13" r="7" fill="#8fce5a"/><circle cx="15" cy="13" r="4.8" fill="#cdeeb0"/>
+  <path d="M15 8.2v9.6M10.2 13h9.6" stroke="#fff" stroke-width="1.4"/>
+  <path d="M45 26h3a8 8 0 0 1 0 16h-3.4" fill="none" stroke="#a85e2c" stroke-width="5"/>
+  <path d="M15 18h31l-2.5 35a4 4 0 0 1-4 3.7h-18a4 4 0 0 1-4-3.7Z" fill="#c47a3d"/>
+  <path d="M38 18h8l-2.5 35a4 4 0 0 1-4 3.7H38Z" fill="#a85e2c" opacity=".8"/>
+  <ellipse cx="30.5" cy="18" rx="15.5" ry="3.6" fill="#e0a05e"/>
+  <ellipse cx="30.5" cy="18" rx="11" ry="2.4" fill="#d9eef2" opacity=".85"/>
+  <path d="M16.4 32h28.2M17.2 44h26.6" stroke="#8a4a20" stroke-width="2.4" opacity=".55"/>
+  <path d="M20 24v26" stroke="#f2c48d" stroke-width="3" opacity=".7"/>
+</symbol>
+<symbol id="i-mojito" viewBox="0 0 64 64">
+  <circle cx="15" cy="14" r="6.5" fill="#8fce5a"/><circle cx="15" cy="14" r="4.3" fill="#cdeeb0"/>
+  <path d="M15 9.7v8.6M10.7 14h8.6" stroke="#fff" stroke-width="1.3"/>
+  <ellipse cx="17" cy="21" rx="7.5" ry="3.6" transform="rotate(-32 17 21)" fill="#4e9e5e"/>
+  <ellipse cx="24" cy="12" rx="7" ry="3.4" transform="rotate(-14 24 12)" fill="#6ab86a"/>
+  <ellipse cx="21" cy="27" rx="6.5" ry="3.2" transform="rotate(-8 21 27)" fill="#5eaa62"/>
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 24h24l-1.8 29.5H21.8Z" fill="#cfe8c8" opacity=".7"/>
+  <rect x="24" y="34" width="11" height="11" transform="rotate(16 29.5 39.5)" fill="#eaf6fa" opacity=".9"/>
+  <rect x="31" y="45" width="8" height="8" transform="rotate(-12 35 49)" fill="#eaf6fa" opacity=".7"/>
+  <circle cx="26" cy="50" r="1.5" fill="#fff" opacity=".95"/><circle cx="40" cy="36" r="1.2" fill="#fff" opacity=".95"/>
+</symbol>
+<symbol id="i-kahlua" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#d9b48c" opacity=".96"/>
+  <path d="M16.9 45h30.2L46 52.5H18Z" fill="#8a5a34" opacity=".75"/>
+  <path d="M15.8 34h32.4l-.4 5H16.2Z" fill="#f2e3cc" opacity=".95"/>
+  <rect x="23" y="29" width="16" height="16" transform="rotate(14 31 37)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+
+<symbol id="i-kyoho" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#5e2a84" opacity=".85"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#7a3fa3" opacity=".92"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-peach" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#f2b8b0" opacity=".85"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#fadcd6" opacity=".92"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-yuzu" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#d8e28a" opacity=".85"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#eef3bc" opacity=".92"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-apple" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#eda07e" opacity=".85"/>
+  <path d="M19.6 43h23.8L42 53.5H21Z" fill="#d96a5e" opacity=".6"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#f6c49a" opacity=".92"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-mikan" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 31h25.4L42 53.5H21Z" fill="#f08a2e" opacity=".85"/>
+  <path d="M18.8 31h25.4l-.4 5H19.2Z" fill="#f7ab52" opacity=".92"/>
+  <rect x="24" y="37" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".65"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".9"/><circle cx="38" cy="40" r="1.3" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-imo" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#bfe3ea" opacity=".8"/>
+  <path d="M17.2 47h29.6L46 52.5H18Z" fill="#c3a6d9" opacity=".6"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-mugi" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#e8e0c0" opacity=".8"/>
+  <path d="M17.2 47h29.6L46 52.5H18Z" fill="#d9b45e" opacity=".85"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-awamori" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#bfe3ea" opacity=".8"/>
+  <path d="M17.2 47h29.6L46 52.5H18Z" fill="#3a7ab8" opacity=".85"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-jasmineshochu" viewBox="0 0 64 64">
+  <path d="M14 22h36l-3 31a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M15.8 34h32.4L46 52.5H18Z" fill="#ecd28f" opacity=".8"/>
+  <path d="M17.2 47h29.6L46 52.5H18Z" fill="#d9b45e" opacity=".85"/>
+  <rect x="23" y="30" width="17" height="17" transform="rotate(14 31.5 38.5)" fill="#eaf6fa" opacity=".9"/>
+  <path d="M20 26v24" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+</symbol>
+<symbol id="i-winecocktail" viewBox="0 0 64 64">
+  <path d="M18 8h28c0 13-5.5 21-14 21S18 21 18 8Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M20.5 16h23c-.2 8-4.7 12.5-11.5 12.5S20.7 24 20.5 16Z" fill="#a8324c" opacity=".92"/>
+  <path d="M20.5 16h23c-.1 3.5-1 6.4-2.7 8.6H23.2c-1.7-2.2-2.6-5.1-2.7-8.6Z" fill="#e07a4e" opacity=".92"/>
+  <path d="M32 29.5V54" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M20 54h24" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-beercocktail" viewBox="0 0 64 64">
+  <path d="M46 25h3a8 8 0 0 1 0 16h-3.6" fill="none" stroke="#aebfca" stroke-width="5"/>
+  <path d="M16 19h31l-2.5 34a4 4 0 0 1-4 3.7h-18a4 4 0 0 1-4-3.7Z" fill="#cfe3ea" opacity=".55"/>
+  <path d="M17.8 30h27.4l-1.7 22.5H19.5Z" fill="#e08e1d" opacity=".9"/>
+  <path d="M17.8 30h27.4l-.6 9H18.4Z" fill="#f2d98a" opacity=".92"/>
+  <path d="M16.5 20h30v7.5h-30Z" fill="#fff"/>
+  <circle cx="19.5" cy="19" r="4.6" fill="#fff"/>
+  <circle cx="25.5" cy="15.5" r="6" fill="#fff"/>
+  <circle cx="33" cy="13.8" r="6.8" fill="#fff"/>
+  <circle cx="40" cy="15.8" r="5.4" fill="#fff"/>
+  <circle cx="45" cy="19.5" r="3.8" fill="#fff"/>
+  <circle cx="23.5" cy="28.5" r="2.6" fill="#fff"/>
+  <circle cx="28.5" cy="45" r="1.8" fill="#fff" opacity=".85"/><circle cx="36" cy="40" r="1.4" fill="#fff" opacity=".85"/>
+</symbol>
+<symbol id="i-tequila" viewBox="0 0 64 64">
+  <linearGradient id="teqGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7b95e"/><stop offset=".55" stop-color="#f08a3a"/>
+    <stop offset="1" stop-color="#d93a2e"/>
+  </linearGradient>
+  <circle cx="16" cy="15" r="8" fill="#f08a2e"/><circle cx="16" cy="15" r="5.5" fill="#fbd0a0"/>
+  <path d="M16 9.5v11M10.5 15h11" stroke="#fff" stroke-width="1.5"/>
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 24h24l-1.8 29.5H21.8Z" fill="url(#teqGrad)" opacity=".92"/>
+  <rect x="24" y="30" width="11" height="11" transform="rotate(16 29.5 35.5)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="31" y="43" width="8" height="8" transform="rotate(-12 35 47)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="26" cy="50" r="1.5" fill="#fff" opacity=".9"/><circle cx="39" cy="38" r="1.2" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-tomato" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 30h25.4L42 53.5H21Z" fill="#d94a3a" opacity=".9"/>
+  <path d="M18.8 30h25.4l-.4 5H19.2Z" fill="#e8705e" opacity=".92"/>
+  <rect x="24" y="36" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".85"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".6"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".85"/><circle cx="39" cy="39" r="1.3" fill="#fff" opacity=".85"/>
+</symbol>
+<symbol id="i-spodri" viewBox="0 0 64 64">
+  <path d="M17 18h29l-3 36a4 4 0 0 1-4 3.7H24a4 4 0 0 1-4-3.7Z" fill="#d9eef2" opacity=".6"/>
+  <path d="M18.8 30h25.4L42 53.5H21Z" fill="#8fd0e8" opacity=".78"/>
+  <path d="M18.8 30h25.4l-.4 5H19.2Z" fill="#cdeef7" opacity=".92"/>
+  <rect x="24" y="36" width="10" height="10" transform="rotate(18 29 42)" fill="#eaf6fa" opacity=".9"/>
+  <rect x="33" y="44" width="8" height="8" transform="rotate(-14 37 48)" fill="#eaf6fa" opacity=".7"/>
+  <circle cx="27" cy="50" r="1.6" fill="#fff" opacity=".95"/><circle cx="39" cy="39" r="1.3" fill="#fff" opacity=".95"/>
+  <circle cx="34" cy="47" r="1.1" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-energy" viewBox="0 0 64 64">
+  <path d="M12 16h18v38a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#232a3a"/>
+  <path d="M12 47h18v7a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#2f9e7e" opacity=".85"/>
+  <ellipse cx="21" cy="16" rx="9" ry="2.8" fill="#c9d4da"/>
+  <path d="M25 22l-7.5 16h5L20 50l9-16h-5.2Z" fill="#f7c948"/>
+  <path d="M15.5 20v34" stroke="#fff" stroke-width="2.4" opacity=".28"/>
+  <path d="M34 30h24l-2 24a4 4 0 0 1-4 3.6H40a4 4 0 0 1-4-3.6Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M35.8 39h20.4l-1.6 15.5H37.4Z" fill="#f2d54e" opacity=".85"/>
+  <path d="M35.8 39h20.4l-.4 4.5H36.2Z" fill="#f7e27e" opacity=".92"/>
+  <rect x="40" y="41" width="9" height="9" transform="rotate(16 44.5 45.5)" fill="#eaf6fa" opacity=".85"/>
+  <circle cx="41" cy="52" r="1.5" fill="#fff" opacity=".9"/><circle cx="52" cy="47" r="1.2" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-shaoxing" viewBox="0 0 64 64">
+  <path d="M13 25h38l-3.5 21a6 6 0 0 1-6 5h-19a6 6 0 0 1-6-5Z" fill="#8a4a34"/>
+  <path d="M40 25h11l-3.5 21a6 6 0 0 1-6 5H40Z" fill="#6e3826" opacity=".8"/>
+  <ellipse cx="32" cy="25" rx="19" ry="4.6" fill="#c97a2e"/>
+  <ellipse cx="32" cy="25" rx="12" ry="2.7" fill="#e09a4e"/>
+  <path d="M24 51h16l2 5H22Z" fill="#5e2e20"/>
+</symbol>
+<symbol id="i-vodka" viewBox="0 0 64 64">
+  <path d="M19 9h26l-2.2 45a4 4 0 0 1-4 3.8H25.2a4 4 0 0 1-4-3.8Z" fill="#d9eef2" opacity=".55"/>
+  <path d="M20 24h24l-1.8 29.5H21.8Z" fill="#e8f4f8" opacity=".72"/>
+  <path d="M20 24h24l-.4 6H20.4Z" fill="#ffffff" opacity=".9"/>
+  <rect x="23" y="30" width="13" height="13" transform="rotate(16 29.5 36.5)" fill="#cfe9f2" opacity=".95"/>
+  <rect x="31" y="43" width="9" height="9" transform="rotate(-12 35.5 47.5)" fill="#cfe9f2" opacity=".75"/>
+  <circle cx="26" cy="50" r="1.5" fill="#fff" opacity=".95"/><circle cx="39" cy="37" r="1.2" fill="#fff" opacity=".95"/>
+  <circle cx="33" cy="19" r="1.1" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="i-brandy" viewBox="0 0 64 64">
+  <path d="M20 8h24c3.5 5 5.5 10.5 5.5 16a17.5 15 0 0 1-35 0C14.5 18.5 16.5 13 20 8Z" fill="#dfe9ec" opacity=".55"/>
+  <path d="M16.2 25h31.6a15.8 13.2 0 0 1-31.6 0Z" fill="#b85e1e" opacity=".92"/>
+  <path d="M16.2 25h31.6c-.3 2.4-1 4.6-2.2 6.5H18.4c-1.2-1.9-1.9-4.1-2.2-6.5Z" fill="#d98a3a" opacity=".92"/>
+  <path d="M32 39.5V52" stroke="#8aa0ad" stroke-width="3"/>
+  <path d="M21 55h22" stroke="#8aa0ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+
+<div class="wrap">
+
+  <!-- ===== TODAY ===== -->
+  <section class="view on" id="view-today">
+    <div class="top">
+      <div class="logo">DRINK LOG<small>v0.14.2</small></div>
+      <div class="datenav">
+        <button id="prevDay" aria-label="前日">‹</button>
+        <div class="d" id="dateLabel"></div>
+        <button id="nextDay" aria-label="翌日">›</button>
+      </div>
+    </div>
+    <button class="backtoday" id="backToday">今日に戻る</button>
+
+    <div class="hero">
+      <div class="tot" id="totCups">0</div>
+      <div class="unit">杯<br><span id="heroDayWord">今日</span></div>
+      <div class="alc">純アルコール<br><b>約<span id="totG">0</span>g</b><br>
+        <button class="undo" id="undoBtn">↩ 1つ戻す</button></div>
+    </div>
+
+    <div class="gridtools"><button class="orderbtn" id="orderBtn">順番の変更</button>
+      <div class="orderbar" id="orderBar"><span class="hint">長押しでドラッグ</span>
+        <button class="resetorder" id="orderResetBtn">元の順に戻す</button>
+        <button class="donebtn" id="orderDoneBtn">完了</button></div></div>
+    <div id="grid"></div>
+
+    <div class="sec">
+      <h2>飲んだ場所</h2>
+      <div id="placeList"></div>
+      <button class="addplace" id="addPlaceBtn">＋ 2次会を追加</button>
+    </div>
+
+    <div class="sec">
+      <div class="sechead"><h2>この日の記録</h2>
+        <button class="pngbtn" id="pngBtn" disabled>画像</button></div>
+      <div id="entryList"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== CALENDAR ===== -->
+  <section class="view" id="view-cal">
+    <div class="top"><div class="logo">DRINK LOG<small>v0.14.2</small></div></div>
+    <div class="calnav">
+      <button id="prevMonth" aria-label="前月">‹</button>
+      <div class="m" id="monthLabel"></div>
+      <button id="nextMonth" aria-label="翌月">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="sum" id="monthSum"></div>
+    <div class="sec">
+      <div class="sechead"><h2>この月のまとめ</h2>
+        <span><button class="pngbtn" id="monthPngBtn" disabled>月の画像</button>
+        <button class="pngbtn" id="yearPngBtn" disabled>年の画像</button></span></div>
+    </div>
+    <div class="sec">
+      <h2>この月よく飲んだ日</h2>
+      <div id="ranking"></div>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH ===== -->
+  <section class="view" id="view-search">
+    <div class="top"><div class="logo">DRINK LOG<small>v0.14.2</small></div></div>
+    <div class="searchbox">
+      <input id="searchInput" placeholder="場所・銘柄・お酒の名前で探す"
+        aria-label="場所・銘柄・お酒の名前で探す">
+    </div>
+    <div class="sec">
+      <div id="searchResults"></div>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section class="view" id="view-set">
+    <div class="top"><div class="logo">DRINK LOG<small>v0.14.2</small></div></div>
+
+    <div class="sec">
+      <h2>1日の切り替わり</h2>
+      <div class="setrow">
+        <div><div class="sl">切り替わり時刻</div>
+        <div class="ss">この時刻までは前日の記録として扱います</div></div>
+        <select id="dayStartSel" aria-label="切り替わり時刻"></select>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>表示</h2>
+      <div class="setrow">
+        <div><div class="sl">時間を表示</div>
+        <div class="ss">履歴に記録した時刻を表示します</div></div>
+        <button class="vis" id="showTimeBtn" aria-pressed="true">ON</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>飲み物</h2>
+      <input class="mastersearch" id="masterSearch" placeholder="名前で探す"
+        aria-label="飲み物を名前で探す">
+      <div id="masterList"></div>
+      <div class="btnrow"><button class="btn ghost" id="addDrinkBtn">＋ 飲み物を追加</button></div>
+      <div class="editbox" id="addBox"></div>
+    </div>
+
+    <div class="sec">
+      <h2>データ引き継ぎ</h2>
+      <div class="btnrow">
+        <button class="btn ghost" id="exportBtn">JSONを書き出す</button>
+        <button class="btn ghost" id="importBtn">JSONを読み込む</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+      <p class="note">記録・メモ・飲み物・設定をまとめて保存します。読み込みのときは、マージ（今のデータに足す）か置換（今のデータを消して入れ替える）かを選べます。同じファイルを2回読んでも二重にはなりません。</p>
+    </div>
+  </section>
+</div>
+
+<nav><div class="in">
+  <button data-view="today" class="on">今日</button>
+  <button data-view="cal">カレンダー</button>
+  <button data-view="search">検索</button>
+  <button data-view="set">設定</button>
+</div></nav>
+
+<div class="todaybar" id="todayBar"><div class="in">
+  <span id="todayBarLabel">今日</span><b id="todayBarCups">0杯</b>
+  <span class="g">純アルコール 約<span id="todayBarG">0</span>g</span>
+</div></div>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo">取り消す</button></div>
+
+<!-- adjust / dialog sheet -->
+<div class="sheetwrap" id="sheetWrap">
+  <div class="sheetbg" id="sheetBg"></div>
+  <div class="sheet"><div class="in" id="sheetIn"></div></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="drinkLogV1";
+var WD=["日","月","火","水","木","金","土"];
+
+/* ---------- default drink master ---------- */
+/* sizes: label / ml / abv(%). can: capacities + abv choices.
+   pure alcohol g = ml * abv% * 0.8 / 100 */
+/* subtypes: finer kind chosen in the sheet after tapping.
+   ml/abv on a subtype means choosing it also sets capacity/strength. */
+function subtypePreset(id){
+  var map={
+    beercocktail:{defSubtype:-1,subtypes:[
+      {label:"シャンディガフ"},{label:"レッドアイ"},
+      {label:"ディーゼル"},{label:"パナシェ"}]},
+    winecocktail:{defSubtype:-1,subtypes:[
+      {label:"サングリア"},{label:"キティ"},{label:"スプリッツァー"},
+      {label:"オペレーター"},{label:"カリモーチョ"}]},
+    kahlua:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ミルク割り",ml:200,abv:4},{label:"ロック",ml:60,abv:20},
+      {label:"ソーダ割り",ml:350,abv:4}]},
+    tequila:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"サンライズ",ml:350,abv:5},{label:"ソーダ割り",ml:350,abv:5},
+      {label:"エナドリ割り",ml:350,abv:5},{label:"ロック",ml:45,abv:40}]},
+    jasmineshochu:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ジャスミン茶割り",ml:350,abv:5},{label:"ウーロン茶割り",ml:350,abv:5},
+      {label:"緑茶割り",ml:350,abv:5},{label:"ロック",ml:60,abv:20},
+      {label:"ストレート",ml:45,abv:20},{label:"ソーダ割り",ml:350,abv:5}]},
+    whisky:{defSubtype:0,subtypes:[
+      {label:"ロック",ml:60,abv:40},{label:"ストレート",ml:30,abv:40}]},
+    shochu:{defSubtype:0,subtypes:[
+      {label:"ロック",ml:90,abv:25},{label:"ストレート",ml:45,abv:25},
+      {label:"水割り",ml:350,abv:6.4},{label:"お湯割り",ml:350,abv:6.4}]},
+    imo:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ロック",ml:60,abv:25},{label:"ストレート",ml:45,abv:25},
+      {label:"水割り",ml:350,abv:4.3},{label:"ソーダ割り",ml:350,abv:4.3}]},
+    mugi:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ロック",ml:60,abv:25},{label:"ストレート",ml:45,abv:25},
+      {label:"水割り",ml:350,abv:4.3},{label:"ソーダ割り",ml:350,abv:4.3}]},
+    awamori:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ロック",ml:60,abv:30},{label:"ストレート",ml:45,abv:30},
+      {label:"水割り",ml:350,abv:5.1},{label:"ソーダ割り",ml:350,abv:5.1}]},
+    energy:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ウォッカ割り",ml:350,abv:5},{label:"焼酎割り",ml:350,abv:5},
+      {label:"ビタミンドリンク割り",ml:350,abv:5}]},
+    brandy:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ロック",ml:45,abv:40},{label:"ストレート",ml:30,abv:40},
+      {label:"ソーダ割り",ml:350,abv:5},{label:"水割り",ml:350,abv:5}]},
+    vodka:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"ソーダ割り",ml:350,abv:5},{label:"エナドリ割り",ml:350,abv:5},
+      {label:"ロック",ml:45,abv:40},{label:"瓶",ml:275,abv:5}]},
+    energysour:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"エナジードリンク",ml:350,abv:5},
+      {label:"ビタミンドリンク",ml:350,abv:5}]},
+    shaoxing:{defSubtype:0,subtypeSetsSize:true,subtypes:[
+      {label:"熱燗",ml:150,abv:15},{label:"常温",ml:150,abv:15},
+      {label:"ロック",ml:150,abv:15}]},
+    shot:{defSubtype:-1,subtypes:[
+      {label:"ウイスキー",ml:30,abv:40},{label:"ラム",ml:30,abv:40},
+      {label:"ウォッカ",ml:30,abv:40},{label:"ジン",ml:30,abv:40},
+      {label:"テキーラ",ml:30,abv:40},
+      {label:"ハーブリキュール",ml:30,abv:35},{label:"リキュール",ml:30,abv:25},
+      {label:"小瓶リキュール",ml:20,abv:15}]}
+  };
+  return map[id]?JSON.parse(JSON.stringify(map[id])):null;
+}
+function D(id,icon,name,sub,color,sizes,stdIdx,extra){
+  var d={id:id,icon:icon,name:name,sub:sub,color:color,sizes:sizes,stdIdx:stdIdx||0,hidden:false,custom:false};
+  if(extra)for(var k in extra)d[k]=extra[k];
+  return d;
+}
+function defaultDrinks(){return [
+  D("beer","i-mug","生ビール","中ジョッキ","#e08e1d",
+    [{label:"小ジョッキ",ml:300,abv:5},{label:"中ジョッキ",ml:435,abv:5},{label:"大ジョッキ",ml:700,abv:5}],1),
+  D("bottlebeer","i-bottlebeer","瓶ビール","中瓶","#a8641e",
+    [{label:"グラス",ml:180,abv:5},{label:"小瓶",ml:334,abv:5},{label:"中瓶",ml:500,abv:5}],2),
+  D("canbeer","i-can","缶ビール","350ml","#c8401f",
+    [{label:"250ml",ml:250},{label:"350ml",ml:350},{label:"500ml",ml:500}],1,
+    {can:true,abvs:[3,4,5,6,7],defAbv:5}),
+  D("blackbeer","i-blackbeer","黒ビール","グラス","#3d2f26",
+    [{label:"グラス",ml:350,abv:5},{label:"中ジョッキ",ml:435,abv:5},{label:"大ジョッキ",ml:700,abv:5}],0),
+  D("craftbeer","i-craftbeer","クラフトビール","グラス","#a85e32",
+    [{label:"グラス",ml:350,abv:6},{label:"パイント",ml:473,abv:6}],0,{hidden:true}),
+  D("hoppy","i-hoppy","ビアテイスト割り","セット","#b97a2e",
+    [{label:"セット",ml:330,abv:5},{label:"中おかわり",ml:60,abv:25}],0),
+  D("high","i-high","ハイボール","グラス","#c96f32",
+    [{label:"グラス",ml:350,abv:3.5},{label:"メガ",ml:700,abv:3.5}],0),
+  D("whisky","i-whisky","ウイスキー","ロック","#b06a28",
+    [{label:"シングル",ml:30,abv:40},{label:"ダブル",ml:60,abv:40}],1,
+    subtypePreset("whisky")),
+  D("ginsoda","i-ginsoda","ジンソーダ","グラス","#7ab648",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("gintonic","i-gintonic","ジントニック","グラス","#6fb3a8",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0,{hidden:true}),
+  D("lemonsour","i-lemonsour","レモンサワー","グラス","#d9b514",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("grapefruit","i-grapefruit","グレープフルーツサワー","グラス","#e88aa0",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("sour","i-sour","プレーンサワー","グラス","#7fc4c9",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("cansour","i-cansour","缶サワー","350ml","#3f8f5f",
+    [{label:"250ml",ml:250},{label:"350ml",ml:350},{label:"500ml",ml:500}],1,
+    {can:true,abvs:[2,3,4,5,7,9],defAbv:7}),
+  D("lactic","i-lactic","乳酸菌サワー","グラス","#7fa8b8",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("oolong","i-oolong","ウーロンハイ","グラス","#a5713d",
+    [{label:"グラス",ml:350,abv:4.5},{label:"メガ",ml:700,abv:4.5}],0),
+  D("greentea","i-greentea","緑茶ハイ","グラス","#5e9e4e",
+    [{label:"グラス",ml:350,abv:4.5},{label:"メガ",ml:700,abv:4.5}],0),
+  D("jasmine","i-jasmine","ジャスミンハイ","グラス","#c9a84e",
+    [{label:"グラス",ml:350,abv:4.5},{label:"メガ",ml:700,abv:4.5}],0),
+  D("coke","i-coke","コークハイ","グラス","#8a5a3a",
+    [{label:"グラス",ml:350,abv:4.5},{label:"メガ",ml:700,abv:4.5}],0),
+  D("shochu","i-shochu","焼酎","ロック","#5f96ad",
+    [{label:"少なめ",ml:60,abv:25},{label:"ロック",ml:90,abv:25},{label:"多め",ml:120,abv:25},
+     {label:"水割り",ml:350,abv:6.4},{label:"お湯割り",ml:350,abv:6.4}],1,
+    subtypePreset("shochu")),
+  D("umeshu","i-umeshu","梅酒","ロック","#c98a2e",
+    [{label:"ロック",ml:90,abv:12},{label:"ソーダ割り",ml:350,abv:4}],0),
+  D("sake","i-ochoko","日本酒","おちょこ","#4a7396",
+    [{label:"おちょこ",ml:45,abv:15},{label:"大きめおちょこ",ml:90,abv:15},
+     {label:"1合",ml:180,abv:15},{label:"2合",ml:360,abv:15},
+     {label:"カップ",ml:180,abv:15},
+     {label:"紙パック",ml:300,abv:15},{label:"紙パック",ml:900,abv:15},
+     {label:"4合瓶",ml:720,abv:15}],0),
+  D("makgeolli","i-makgeolli","マッコリ","器","#c9972f",
+    [{label:"器",ml:200,abv:6},{label:"瓶",ml:750,abv:6}],0),
+  D("koreansoju","i-koreansoju","韓国焼酎","グラス","#2e9e5b",
+    [{label:"グラス",ml:50,abv:16},{label:"瓶",ml:360,abv:16}],0),
+  D("redwine","i-wine","赤ワイン","グラス","#a8324c",
+    [{label:"グラス",ml:120,abv:12},{label:"デキャンタ",ml:250,abv:12},{label:"ボトル",ml:750,abv:12}],0),
+  D("whitewine","i-whitewine","白ワイン","グラス","#c9b45e",
+    [{label:"グラス",ml:120,abv:12},{label:"デキャンタ",ml:250,abv:12},{label:"ボトル",ml:750,abv:12}],0),
+  D("sparkling","i-sparkling","スパークリング","グラス","#d9c26a",
+    [{label:"グラス",ml:120,abv:12},{label:"ボトル",ml:750,abv:12}],0),
+  D("cocktail","i-cocktail","カクテル","","#d95f82",
+    [{label:"ショート",ml:100,abv:12.5},{label:"ロング",ml:350,abv:5}],0),
+  D("cassis","i-cassis","カシスオレンジ","グラス","#e07a2e",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("moscow","i-moscow","モスコミュール","マグ","#b87333",
+    [{label:"マグ",ml:350,abv:5}],0,{hidden:true}),
+  D("mojito","i-mojito","モヒート","グラス","#5e9e6e",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0,{hidden:true}),
+  D("kahlua","i-kahlua","コーヒーリキュール","ミルク割り","#a87a52",
+    [{label:"ミルク割り",ml:200,abv:4},{label:"ロック",ml:60,abv:20},
+     {label:"ソーダ割り",ml:350,abv:4}],0,
+    Object.assign({hidden:true},subtypePreset("kahlua"))),
+  D("tequila","i-tequila","テキーラ","サンライズ","#e07a3a",
+    [{label:"サンライズ",ml:350,abv:5},{label:"ソーダ割り",ml:350,abv:5},
+     {label:"エナドリ割り",ml:350,abv:5},{label:"ロック",ml:45,abv:40}],0,
+    Object.assign({hidden:true},subtypePreset("tequila"))),
+  D("kyoho","i-kyoho","巨峰サワー","グラス","#6a2e7a",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("peach","i-peach","白桃サワー","グラス","#e8a0a0",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("yuzu","i-yuzu","ゆずサワー","グラス","#a8b84e",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("apple","i-apple","りんごサワー","グラス","#d97a5e",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("mikan","i-mikan","みかんサワー","グラス","#e07a1e",
+    [{label:"グラス",ml:350,abv:4},{label:"メガ",ml:700,abv:4}],0,{hidden:true}),
+  D("imo","i-imo","芋焼酎","ロック","#9a7ab8",
+    [{label:"ロック",ml:60,abv:25},{label:"ストレート",ml:45,abv:25},
+     {label:"水割り",ml:350,abv:4.3},{label:"ソーダ割り",ml:350,abv:4.3}],0,
+    subtypePreset("imo")),
+  D("mugi","i-mugi","麦焼酎","ロック","#c9a84e",
+    [{label:"ロック",ml:60,abv:25},{label:"ストレート",ml:45,abv:25},
+     {label:"水割り",ml:350,abv:4.3},{label:"ソーダ割り",ml:350,abv:4.3}],0,
+    subtypePreset("mugi")),
+  D("awamori","i-awamori","泡盛","ロック","#3a7ab8",
+    [{label:"ロック",ml:60,abv:30},{label:"ストレート",ml:45,abv:30},
+     {label:"水割り",ml:350,abv:5.1},{label:"ソーダ割り",ml:350,abv:5.1}],0,
+    Object.assign({hidden:true},subtypePreset("awamori"))),
+  D("jasmineshochu","i-jasmineshochu","ジャスミン焼酎","ジャスミン茶割り","#c9a84e",
+    [{label:"ジャスミン茶割り",ml:350,abv:5},{label:"ウーロン茶割り",ml:350,abv:5},
+     {label:"緑茶割り",ml:350,abv:5},{label:"ロック",ml:60,abv:20},
+     {label:"ストレート",ml:45,abv:20},{label:"ソーダ割り",ml:350,abv:5}],0,
+    Object.assign({hidden:true},subtypePreset("jasmineshochu"))),
+  D("winecocktail","i-winecocktail","ワインカクテル","グラス","#c95a4e",
+    [{label:"グラス",ml:250,abv:6}],0,
+    Object.assign({hidden:true},subtypePreset("winecocktail"))),
+  D("beercocktail","i-beercocktail","ビアカクテル","グラス","#d9a514",
+    [{label:"グラス",ml:350,abv:4},{label:"ジョッキ",ml:435,abv:4}],0,
+    Object.assign({hidden:true},subtypePreset("beercocktail"))),
+  D("vodka","i-vodka","ウォッカ","ソーダ割り","#7ab8c9",
+    [{label:"ソーダ割り",ml:350,abv:5},{label:"エナドリ割り",ml:350,abv:5},
+     {label:"ロック",ml:45,abv:40},{label:"瓶",ml:275,abv:5}],0,
+    Object.assign({hidden:true},subtypePreset("vodka"))),
+  D("brandy","i-brandy","ブランデー","ロック","#b85e1e",
+    [{label:"ロック",ml:45,abv:40},{label:"ストレート",ml:30,abv:40},
+     {label:"ソーダ割り",ml:350,abv:5},{label:"水割り",ml:350,abv:5}],0,
+    Object.assign({hidden:true},subtypePreset("brandy"))),
+  D("tomato","i-tomato","トマトサワー","グラス","#d94a3a",
+    [{label:"グラス",ml:350,abv:5},{label:"メガ",ml:700,abv:5}],0),
+  D("shaoxing","i-shaoxing","紹興酒","熱燗","#b87333",
+    [{label:"熱燗",ml:150,abv:15},{label:"常温",ml:150,abv:15},
+     {label:"ロック",ml:150,abv:15}],0,
+    Object.assign({hidden:true},subtypePreset("shaoxing"))),
+  D("spodri","i-spodri","スポドリサワー","グラス","#4ea8c9",
+    [{label:"グラス",ml:350,abv:5}],0,{hidden:true}),
+  D("energysour","i-energy","エナドリサワー","エナジードリンク","#e8b81d",
+    [{label:"エナジードリンク",ml:350,abv:5},
+     {label:"ビタミンドリンク",ml:350,abv:5}],0,
+    Object.assign({hidden:true},subtypePreset("energysour"))),
+  D("shot","i-shot","ショット","30ml","#e08e1d",
+    [{label:"ショット",ml:30,abv:40},{label:"ダブル",ml:60,abv:40}],0,
+    subtypePreset("shot"))
+];}
+var PRESET_ORDER=["beer","bottlebeer","canbeer","blackbeer","craftbeer","beercocktail",
+  "lemonsour","grapefruit","kyoho","sour","cansour","lactic","peach","yuzu","apple","mikan","tomato","spodri","energysour","umeshu",
+  "high","whisky","coke","ginsoda","gintonic","vodka","moscow","tequila","mojito","brandy",
+  "shochu","imo","mugi","awamori","jasmineshochu","hoppy","oolong","greentea","jasmine",
+  "sake","shaoxing","makgeolli","koreansoju","redwine","whitewine","sparkling","winecocktail",
+  "cocktail","cassis","kahlua","shot"];
+var GENRES=[
+  {title:"ビール",ids:["beer","bottlebeer","canbeer","blackbeer","craftbeer","beercocktail"]},
+  {title:"サワー・果実酒",ids:["lemonsour","grapefruit","kyoho","sour","cansour","lactic","peach","yuzu","apple","mikan","tomato","spodri","energysour","umeshu"]},
+  {title:"ウイスキー",ids:["high","whisky","coke"]},
+  {title:"スピリッツ",ids:["ginsoda","gintonic","vodka","moscow","tequila","mojito","brandy"]},
+  {title:"焼酎・泡盛",ids:["shochu","imo","mugi","awamori","jasmineshochu","hoppy","oolong","greentea","jasmine"]},
+  {title:"日本酒",ids:["sake"]},
+  {title:"中国酒",ids:["shaoxing"]},
+  {title:"韓国酒",ids:["makgeolli","koreansoju"]},
+  {title:"ワイン",ids:["redwine","whitewine","sparkling","winecocktail"]},
+  {title:"カクテル・リキュール",ids:["cocktail","cassis","kahlua"]},
+  {title:"その他",ids:["shot"]}
+];
+function genreTitles(){return GENRES.map(function(g){return g.title;});}
+function presetGenreTitle(id){
+  for(var i=0;i<GENRES.length;i++)
+    if(GENRES[i].ids.indexOf(id)>=0)return GENRES[i].title;
+  return null;
+}
+/* custom drinks carry their own genre (default その他);
+   presets belong to the genre their id is listed under */
+function genreOf(d){
+  if(d.custom)
+    return genreTitles().indexOf(d.genre)>=0?d.genre:"その他";
+  return presetGenreTitle(d.id)||
+    (genreTitles().indexOf(d.genre)>=0?d.genre:"その他");
+}
+function genreGroups(drinks){
+  return GENRES.map(function(g){
+    var list=[];
+    g.ids.forEach(function(id){
+      drinks.forEach(function(d){
+        if(d.id===id&&!d.custom)list.push(d);});
+    });
+    drinks.forEach(function(d){
+      if(list.indexOf(d)<0&&genreOf(d)===g.title&&
+         (d.custom||!presetGenreTitle(d.id)))list.push(d);});
+    return {title:g.title,drinks:list};
+  });
+}
+/* flat list in genre order (the default home order) */
+function orderedDrinks(drinks){
+  var out=[];
+  genreGroups(drinks).forEach(function(g){
+    g.drinks.forEach(function(d){out.push(d);});});
+  return out;
+}
+var NEW_PRESETS_V10=["spodri"];
+var NEW_PRESETS_V9=["tomato","shaoxing","energy","vodka","brandy"];
+var NEW_PRESETS_V7=["kyoho","peach","yuzu","apple","mikan","imo","mugi",
+  "awamori","jasmineshochu","winecocktail","beercocktail"];
+var NEW_PRESETS_V5=["blackbeer","craftbeer","gintonic","grapefruit","lactic",
+  "jasmine","cassis","moscow","mojito","kahlua"];
+var NEW_PRESETS_V3=["bottlebeer","whisky","ginsoda","lemonsour","oolong",
+  "umeshu","makgeolli","koreansoju","sparkling"];
+var ICONS=["i-mug","i-bottlebeer","i-can","i-nonal","i-hoppy","i-high","i-whisky","i-ginsoda",
+  "i-lemonsour","i-sour","i-cansour","i-oolong","i-greentea","i-coke","i-shochu","i-umeshu",
+  "i-ochoko","i-tokkuri","i-makgeolli","i-koreansoju","i-wine","i-whitewine","i-sparkling",
+  "i-cocktail","i-shot","i-blackbeer","i-craftbeer","i-grapefruit","i-lactic",
+  "i-gintonic","i-jasmine","i-cassis","i-moscow","i-mojito","i-kahlua",
+  "i-kyoho","i-peach","i-yuzu","i-apple","i-mikan","i-imo","i-mugi","i-awamori",
+  "i-jasmineshochu","i-winecocktail","i-beercocktail","i-tequila",
+  "i-tomato","i-spodri","i-energy","i-shaoxing","i-vodka","i-brandy"];
+var COLORS=["#e08e1d","#c8401f","#d9a514","#3f8f5f","#5e9e4e","#5f96ad","#3a6a96",
+  "#a8324c","#d95f82","#8a5a3a","#c9b45e","#7a6ab0"];
+
+/* ---------- sanitize untrusted data (import / stored JSON) ---------- */
+function sNum(v,fb){var n=typeof v==="number"?v:parseFloat(v);
+  return (typeof n==="number"&&isFinite(n))?n:fb;}
+function sStr(v){return v==null?"":String(v);}
+function sIcon(v){return ICONS.indexOf(v)>=0?v:"i-mug";}
+function sColor(v){return /^#[0-9a-fA-F]{6}$/.test(sStr(v))?sStr(v):"#e08e1d";}
+function sDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(sStr(v))?sStr(v):null;}
+function sanitizeEntry(e){
+  if(!e||typeof e!=="object")return null;
+  var date=sDate(e.date);if(!date)return null;
+  var ml=sNum(e.ml,0),abv=sNum(e.abv,0);
+  var time=null;
+  if(e.time){var t=new Date(e.time);if(!isNaN(t.getTime()))time=t.toISOString();}
+  return {id:sStr(e.id)||("imp-"+Math.random().toString(36).slice(2,10)),
+    drinkId:sStr(e.drinkId),name:sStr(e.name),icon:sIcon(e.icon),color:sColor(e.color),
+    date:date,ts:sNum(e.ts,0),time:time,label:sStr(e.label),ml:ml,abv:abv,
+    subtype:sStr(e.subtype),
+    temp:(e.temp==="冷酒"||e.temp==="熱燗")?e.temp:"",
+    g:sNum(e.g,calcG(ml,abv)),memo:sStr(e.memo)};
+}
+function sanitizeDrink(d){
+  if(!d||typeof d!=="object"||!sStr(d.id))return null;
+  var sizes=(Array.isArray(d.sizes)?d.sizes:[]).map(function(x){
+    if(!x||typeof x!=="object")return null;
+    var ml=sNum(x.ml,0);if(!(ml>0))return null;
+    var sz={label:sStr(x.label)||(ml+"ml"),ml:ml};
+    if(x.abv!=null)sz.abv=sNum(x.abv,0);
+    return sz;
+  }).filter(Boolean);
+  if(!sizes.length)sizes=[{label:"350ml",ml:350,abv:5}];
+  var out={id:sStr(d.id),icon:sIcon(d.icon),name:sStr(d.name)||"飲み物",
+    sub:sStr(d.sub),color:sColor(d.color),sizes:sizes,
+    stdIdx:Math.min(sizes.length-1,Math.max(0,Math.floor(sNum(d.stdIdx,0)))),
+    hidden:!!d.hidden,custom:!!d.custom};
+  if(genreTitles().indexOf(d.genre)>=0)out.genre=d.genre;
+  else if(out.custom)out.genre="その他";
+  if(d.can){out.can=true;
+    out.abvs=(Array.isArray(d.abvs)?d.abvs:[]).map(function(a){return sNum(a,NaN);})
+      .filter(function(a){return isFinite(a);});
+    if(!out.abvs.length)out.abvs=[5];
+    out.defAbv=sNum(d.defAbv,out.abvs[0]);}
+  if(Array.isArray(d.subtypes)){
+    var subs=d.subtypes.map(function(x){
+      if(!x||typeof x!=="object"||!sStr(x.label))return null;
+      var st={label:sStr(x.label)};
+      if(x.ml!=null&&sNum(x.ml,0)>0){st.ml=sNum(x.ml,0);st.abv=sNum(x.abv,0);}
+      return st;
+    }).filter(Boolean);
+    if(subs.length){
+      out.subtypes=subs;
+      out.subtypeSetsSize=!!d.subtypeSetsSize;
+      out.defSubtype=(typeof d.defSubtype==="number")?
+        Math.min(subs.length-1,Math.max(-1,Math.floor(d.defSubtype))):
+        (out.subtypeSetsSize?0:-1);
+    }
+  }
+  return out;
+}
+function sanitizeStrMap(m){
+  var out={};
+  if(m&&typeof m==="object")Object.keys(m).forEach(function(k){
+    if(sDate(k)&&sStr(m[k]))out[k]=sStr(m[k]);});
+  return out;
+}
+function sanitizePlaces(m){
+  var out={};
+  if(m&&typeof m==="object")Object.keys(m).forEach(function(k){
+    if(!sDate(k)||!Array.isArray(m[k]))return;
+    var list=m[k].map(sStr);
+    if(list.length)out[k]=list;});
+  return out;
+}
+function sanitizeLastChoice(m){
+  var out={};
+  if(m&&typeof m==="object")Object.keys(m).forEach(function(k){
+    var c=m[k];if(!c||typeof c!=="object")return;
+    out[k]={label:sStr(c.label),ml:sNum(c.ml,0),abv:sNum(c.abv,0),
+      subtype:sStr(c.subtype),
+      temp:(c.temp==="冷酒"||c.temp==="熱燗")?c.temp:""};});
+  return out;
+}
+function sanitizeHomeOrder(m){
+  var out=[],seen={};
+  if(Array.isArray(m))m.forEach(function(id){
+    id=sStr(id);
+    if(id&&!seen[id]){seen[id]=1;out.push(id);}});
+  return out;
+}
+/* v0.1 day memo -> places (1次会...), content preserved, memo field cleared */
+function migrateDayMemos(st){
+  Object.keys(st.dayMemos||{}).forEach(function(k){
+    var memo=st.dayMemos[k];
+    var lines=memo.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    if(!lines.length)lines=[memo];
+    var cur=st.places[k];
+    if(!cur||!cur.length)st.places[k]=lines;
+    else lines.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});
+    delete st.dayMemos[k];
+  });
+}
+
+/* v0.3: add the 10 new presets to an existing master once, reorder presets
+   into grouped order, keep edits/hidden/custom drinks (customs go last).
+   Deleted old presets are not resurrected; the flag stops re-adding later. */
+function mergePresetsV3(st){
+  if(st.presetV3)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  NEW_PRESETS_V3.forEach(function(id){
+    if(!have[id]&&defaults[id]){st.drinks.push(defaults[id]);have[id]=defaults[id];}
+  });
+  if(have.sour&&have.sour.color==="#d9a514")have.sour.color="#7fc4c9";
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV3=true;
+  st.version=3;
+}
+
+/* v0.4: drop ノンアルビール from presets (entries keep name/icon), add
+   瓶ビール グラス180ml, unify sake labels to 日本酒（おちょこ）/日本酒（1合）.
+   Idempotent transforms, applied to imported old data too. */
+function cleanV4(drinks,entries,lastChoice){
+  var out=drinks.filter(function(d){return d.id!=="nonal";});
+  out.forEach(function(d){
+    if(d.id==="bottlebeer"&&!d.sizes.some(function(x){return x.label==="グラス";})){
+      d.sizes.unshift({label:"グラス",ml:180,abv:5});
+      d.stdIdx=Math.min(d.sizes.length-1,(d.stdIdx||0)+1);
+    }
+    if(d.id==="ochoko"&&d.name==="おちょこ"){d.name="日本酒（おちょこ）";d.sub="おちょこ";}
+    if(d.id==="go"&&d.name==="1合"){d.name="日本酒（1合）";d.sub="1合";}
+  });
+  (entries||[]).forEach(function(e){
+    if(e.drinkId==="ochoko"&&e.name==="おちょこ")e.name="日本酒（おちょこ）";
+    if(e.drinkId==="go"&&e.name==="1合")e.name="日本酒（1合）";
+  });
+  if(lastChoice)delete lastChoice.nonal;
+  return out;
+}
+function migrateV4(st){
+  if(st.presetV4)return;
+  st.drinks=cleanV4(st.drinks,st.entries,st.lastChoice);
+  st.presetV4=true;
+  st.version=4;
+}
+
+/* v0.5: add 10 presets once (3 visible, 7 hidden by default), rename
+   ホッピー -> ビアテイスト割り (drink + entries, unless the user edited the
+   name), widen can abv choices to include weak strengths (2-4%).
+   The presetV5 flag stops deleted presets from coming back on reload. */
+function expandAbvs(drinks){
+  drinks.forEach(function(d){
+    if(!d.can)return;
+    var want=d.id==="cansour"?[2,3,4,5,7,9]:d.id==="canbeer"?[3,4,5,6,7]:null;
+    if(!want)return;
+    var set={};
+    (d.abvs||[]).concat(want).forEach(function(a){set[a]=1;});
+    d.abvs=Object.keys(set).map(Number).sort(function(a,b){return a-b;});
+  });
+}
+function renameHoppy(drinks,entries){
+  var d=null;
+  drinks.forEach(function(x){if(x.id==="hoppy")d=x;});
+  var edited=d&&d.name!=="ホッピー";
+  if(d&&!edited)d.name="ビアテイスト割り";
+  if(!edited&&entries)entries.forEach(function(e){
+    if(e.drinkId==="hoppy"&&e.name==="ホッピー")e.name="ビアテイスト割り";});
+}
+function cleanV5(drinks,entries){
+  renameHoppy(drinks,entries);
+  expandAbvs(drinks);
+  return drinks;
+}
+function migrateV5(st){
+  if(st.presetV5)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  NEW_PRESETS_V5.forEach(function(id){
+    if(!have[id]&&defaults[id]){st.drinks.push(defaults[id]);have[id]=defaults[id];}
+  });
+  cleanV5(st.drinks,st.entries);
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV5=true;
+  st.version=5;
+}
+
+/* v0.6: merge 日本酒（おちょこ）+日本酒（1合） into one 日本酒 preset
+   (ochoko icon, sizes おちょこ/大きめおちょこ/1合/2合/4合瓶).
+   Existing entries keep their 日本酒（おちょこ）/日本酒（1合） names and
+   totals; only the preset list changes. Edited size values, hidden state
+   (hidden only if both were hidden) and the remembered choice carry over.
+   If both old presets were deleted, 日本酒 is not resurrected. */
+function sakeSizeKind(label,ml){
+  if(label&&label.indexOf("カップ")>=0)return "カップ";
+  if(label&&label.indexOf("紙パック")>=0)return "紙パック";
+  if(label&&label.indexOf("合")>=0)return "1合";
+  if(label&&(label.indexOf("おちょこ")>=0))return "おちょこ";
+  return (ml>90)?"1合":"おちょこ";
+}
+function sakeEntryName(label,ml,temp){
+  return "日本酒（"+sakeSizeKind(label,ml)+
+    ((temp==="冷酒"||temp==="熱燗")?"・"+temp:"")+"）";
+}
+function mergeSake(drinks,lastChoice){
+  var och=null,go=null,sake=null;
+  drinks.forEach(function(d){
+    if(d.id==="ochoko")och=d;
+    else if(d.id==="go")go=d;
+    else if(d.id==="sake")sake=d;
+  });
+  if(!och&&!go)return drinks;
+  var sizes=[],seen={};
+  function addSizes(d,renameBig){
+    if(!d)return;
+    d.sizes.forEach(function(x){
+      var label=x.label;
+      if(renameBig&&label==="大きめ")label="大きめおちょこ";
+      if(seen[label])return;
+      seen[label]=1;
+      sizes.push({label:label,ml:x.ml,abv:(x.abv!=null?x.abv:15)});
+    });
+  }
+  addSizes(och,true);addSizes(go,false);
+  if(!sake){
+    var base=och||go;
+    var edited=base.name!=="日本酒（おちょこ）"&&base.name!=="日本酒（1合）"&&
+      base.name!=="おちょこ"&&base.name!=="1合";
+    sake={id:"sake",icon:"i-ochoko",name:edited?base.name:"日本酒",sub:"おちょこ",
+      color:base.color,sizes:sizes,stdIdx:0,
+      hidden:!!((och?och.hidden:true)&&(go?go.hidden:true)),
+      custom:!!base.custom};
+  }else{
+    sizes.forEach(function(x){
+      if(!sake.sizes.some(function(y){return y.label===x.label;}))
+        sake.sizes.push(x);
+    });
+  }
+  var out=[],inserted=false;
+  drinks.forEach(function(d){
+    if(d.id==="ochoko"||d.id==="go"){
+      if(!inserted){out.push(sake);inserted=true;}
+      return;
+    }
+    if(d.id==="sake"){
+      if(!inserted){out.push(sake);inserted=true;}
+      return;
+    }
+    out.push(d);
+  });
+  if(lastChoice){
+    if(!lastChoice.sake){
+      var pick=null;
+      if(och&&!och.hidden&&lastChoice.ochoko)pick=lastChoice.ochoko;
+      else if(go&&!go.hidden&&lastChoice.go)pick=lastChoice.go;
+      else pick=lastChoice.ochoko||lastChoice.go||null;
+      if(pick){
+        var lab=pick.label==="大きめ"?"大きめおちょこ":pick.label;
+        lastChoice.sake={label:lab,ml:pick.ml,abv:pick.abv};
+      }
+    }
+    delete lastChoice.ochoko;delete lastChoice.go;
+  }
+  return out;
+}
+function cleanV6(drinks,lastChoice){return mergeSake(drinks,lastChoice);}
+function migrateV6(st){
+  if(st.presetV6)return;
+  st.drinks=mergeSake(st.drinks,st.lastChoice);
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV6=true;
+  st.version=6;
+}
+
+/* v0.7: add 11 presets once (巨峰サワー/芋焼酎/麦焼酎 visible, the rest
+   hidden by default), reorder presets into the new base-drink genre order,
+   keep edits/hidden/custom drinks (customs go last). The presetV7 flag
+   stops deleted presets from coming back on reload. */
+function migrateV7(st){
+  if(st.presetV7)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  NEW_PRESETS_V7.forEach(function(id){
+    if(!have[id]&&defaults[id]){st.drinks.push(defaults[id]);have[id]=defaults[id];}
+  });
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV7=true;
+  st.version=7;
+}
+
+/* v0.8: subtypes for ビアカクテル/ワインカクテル/コーヒーリキュール,
+   new hidden テキーラ preset (45 presets, 29 visible), milder 芋焼酎
+   badge color. Existing edits/hidden/custom drinks and records are kept;
+   deleted presets are not resurrected (テキーラ is added only once). */
+function cleanV8(drinks){
+  drinks.forEach(function(d){
+    var preset=subtypePreset(d.id);
+    if(preset&&!d.subtypes){
+      d.subtypes=preset.subtypes;
+      d.defSubtype=preset.defSubtype;
+      if(preset.subtypeSetsSize)d.subtypeSetsSize=true;
+    }
+    if(d.id==="kahlua"&&d.sizes.length===2&&
+       d.sizes[0].label==="グラス"&&d.sizes[1].label==="大グラス"){
+      d.sizes=[{label:"ミルク割り",ml:200,abv:4},{label:"ロック",ml:60,abv:20},
+        {label:"ソーダ割り",ml:350,abv:4}];
+      d.stdIdx=0;
+      if(d.sub==="グラス")d.sub="ミルク割り";
+    }
+    if(d.id==="imo"&&d.color==="#7a4a9e")d.color="#9a7ab8";
+  });
+  return drinks;
+}
+function migrateV8(st){
+  if(st.presetV8)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  if(!have.tequila&&defaults.tequila){
+    st.drinks.push(defaults.tequila);have.tequila=defaults.tequila;}
+  cleanV8(st.drinks);
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV8=true;
+  st.version=8;
+}
+
+/* v0.9: ジャスミン焼酎に茶割り等の種類選択（ウーロンハイ等はベースが違う
+   ため併存）、ショットは汎用ショットに集約（テキーラ側から外し、種類に
+   テキーラ/小瓶リキュールを追加）、日本酒にカップ/紙パックと冷酒/熱燗、
+   トマトハイ（表）・紹興酒（中国酒・隠し）・エナジードリンク（その他・
+   隠し）・ウォッカ（隠し）。ジャンルはベース基準で再編（ジン/ウォッカ/テキーラ/モヒートはスピリッツに集約）を追加（50種、表30種）。編集/非表示/自作/記録は保持し、削除済み
+   プリセットは復活させない（新規3種は一度だけ追加）。 */
+function cleanV9(drinks,lastChoice){
+  drinks.forEach(function(d){
+    if(d.id==="jasmineshochu"){
+      var preset=subtypePreset("jasmineshochu");
+      if(!d.subtypes){
+        d.subtypes=preset.subtypes;
+        d.defSubtype=preset.defSubtype;
+        d.subtypeSetsSize=true;
+      }
+      var labs=d.sizes.map(function(x){return x.label;}).join("/");
+      if(labs==="ロック/水割り/ソーダ割り"){
+        d.sizes=preset.subtypes.map(function(st){
+          return {label:st.label,ml:st.ml,abv:st.abv};});
+        d.stdIdx=0;
+      }
+      if(d.sub==="ロック")d.sub="ジャスミン茶割り";
+    }
+    if(d.id==="tequila"){
+      if(d.subtypes)d.subtypes=d.subtypes.filter(function(st){
+        return st.label!=="ショット";});
+      d.sizes=d.sizes.filter(function(x){return x.label!=="ショット";});
+      if(!d.sizes.length)
+        d.sizes=[{label:"サンライズ",ml:350,abv:5}];
+      d.stdIdx=Math.min(d.sizes.length-1,Math.max(0,d.stdIdx||0));
+      if(d.subtypes&&d.defSubtype>=d.subtypes.length)
+        d.defSubtype=d.subtypes.length-1;
+    }
+    if(d.id==="shot"&&d.subtypes){
+      var have={};
+      d.subtypes.forEach(function(st){have[st.label]=1;});
+      if(!have["テキーラ"]){
+        var gi=-1;
+        d.subtypes.forEach(function(st,i){if(st.label==="ジン")gi=i;});
+        var add={label:"テキーラ",ml:30,abv:40};
+        if(gi>=0)d.subtypes.splice(gi+1,0,add);
+        else d.subtypes.push(add);
+      }
+      if(!have["小瓶リキュール"])
+        d.subtypes.push({label:"小瓶リキュール",ml:20,abv:15});
+    }
+    if(d.id==="sake"){
+      [{label:"カップ",ml:180,abv:15},
+       {label:"紙パック",ml:300,abv:15},
+       {label:"紙パック",ml:900,abv:15}].forEach(function(x){
+        if(d.sizes.some(function(y){
+          return y.label===x.label&&y.ml===x.ml;}))return;
+        var bi=-1;
+        d.sizes.forEach(function(y,i){if(y.label==="4合瓶")bi=i;});
+        if(bi>=0)d.sizes.splice(bi,0,x);
+        else d.sizes.push(x);
+      });
+    }
+  });
+  if(lastChoice){
+    var tc=lastChoice.tequila;
+    if(tc&&(tc.subtype==="ショット"||tc.label==="ショット"))
+      lastChoice.tequila={label:"サンライズ",ml:350,abv:5,subtype:"サンライズ"};
+    var jc=lastChoice.jasmineshochu;
+    if(jc&&!jc.subtype){
+      jc.subtype=(jc.label==="ロック"||jc.label==="ソーダ割り")?
+        jc.label:"ジャスミン茶割り";
+    }
+  }
+  return drinks;
+}
+function migrateV9(st){
+  if(st.presetV9)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  NEW_PRESETS_V9.forEach(function(id){
+    if(!have[id]&&defaults[id]){st.drinks.push(defaults[id]);have[id]=defaults[id];}
+  });
+  cleanV9(st.drinks,st.lastChoice);
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV9=true;
+  st.version=9;
+}
+
+/* v0.10: トマトハイ -> トマトサワー（サワー・果実酒へ、トマトの絵はなし）、
+   エナジードリンク -> エナドリ割り（ウォッカ割り/焼酎割り/
+   ビタミンドリンク割り、そのままは外す）、スポドリサワー（隠し）を追加
+   （51種、表30種）。改名は過去記録も追従し、ユーザー編集名は尊重する。
+   編集/非表示/自作/記録は保持し、削除済みプリセットは復活させない。 */
+function cleanV10(drinks,entries,lastChoice){
+  var tomato=null,energy=null;
+  drinks.forEach(function(d){
+    if(d.id==="tomato")tomato=d;
+    if(d.id==="energy")energy=d;
+  });
+  var tomatoEdited=tomato&&tomato.name!=="トマトハイ"&&
+    tomato.name!=="トマトサワー";
+  if(tomato&&!tomatoEdited)tomato.name="トマトサワー";
+  var energyEdited=energy&&energy.name!=="エナジードリンク"&&
+    energy.name!=="エナドリ割り";
+  if(energy){
+    if(!energyEdited)energy.name="エナドリ割り";
+    /* keep a user-tuned ウォッカ割り capacity/strength, drop そのまま */
+    var keep=null;
+    (energy.sizes||[]).concat(energy.subtypes||[]).forEach(function(x){
+      if(x.label==="ウォッカ割り"&&x.ml!=null)keep=x;});
+    var preset=subtypePreset("energy");
+    preset.subtypes.forEach(function(st){
+      if(st.label==="ウォッカ割り"&&keep){
+        st.ml=keep.ml;st.abv=(keep.abv!=null?keep.abv:5);}});
+    energy.subtypes=preset.subtypes;
+    energy.defSubtype=0;
+    energy.subtypeSetsSize=true;
+    energy.sizes=preset.subtypes.map(function(st){
+      return {label:st.label,ml:st.ml,abv:st.abv};});
+    energy.stdIdx=0;
+    if(energy.sub==="250ml"||energy.sub==="そのまま")
+      energy.sub="ウォッカ割り";
+  }
+  if(entries)entries.forEach(function(e){
+    if(e.drinkId==="tomato"&&!tomatoEdited&&e.name==="トマトハイ")
+      e.name="トマトサワー";
+    if(e.drinkId==="energy"&&!energyEdited&&
+       e.name.indexOf("エナジードリンク")===0)
+      e.name="エナドリ割り"+e.name.slice("エナジードリンク".length);
+  });
+  if(lastChoice){
+    var ec=lastChoice.energy;
+    if(ec&&(ec.subtype==="そのまま"||ec.label==="そのまま"))
+      lastChoice.energy={label:"ウォッカ割り",ml:350,abv:5,
+        subtype:"ウォッカ割り"};
+  }
+  return drinks;
+}
+function migrateV10(st){
+  if(st.presetV10)return;
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  NEW_PRESETS_V10.forEach(function(id){
+    if(!have[id]&&defaults[id]){st.drinks.push(defaults[id]);have[id]=defaults[id];}
+  });
+  cleanV10(st.drinks,st.entries,st.lastChoice);
+  var presets=PRESET_ORDER.filter(function(id){return have[id];})
+    .map(function(id){return have[id];});
+  var others=st.drinks.filter(function(d){return PRESET_ORDER.indexOf(d.id)<0;});
+  st.drinks=presets.concat(others);
+  st.presetV10=true;
+  st.version=10;
+}
+
+/* v0.11: エナドリ割りは原液の枠へ振り分け（ウォッカ/テキーラの種類に
+   エナドリ割り、サワー・果実酒にエナドリサワー（隠し、スポドリサワーの
+   隣）を追加し、単独のエナドリ割り枠は削除。過去記録は
+   ウォッカ割り->ウォッカ（エナドリ割り）、焼酎割り/ビタミンドリンク割り
+   ->エナドリサワーへ移す。自作ドリンクはジャンルを持てるようにし
+   （既存はその他）、ホームの並び順 homeOrder を保存する
+   （51種、表30種）。ウイスキー・焼酎系・ブランデーにはストレートの
+   種類選択も追加する。編集/非表示/自作/記録は保持する。 */
+function addEnergySubtype(d){
+  if(!d)return;
+  if(!d.subtypes){
+    var preset=subtypePreset(d.id);
+    if(preset){d.subtypes=preset.subtypes;
+      d.defSubtype=preset.defSubtype;d.subtypeSetsSize=true;}
+  }else if(!d.subtypes.some(function(st){return st.label==="エナドリ割り";})){
+    var ri=-1;
+    d.subtypes.forEach(function(st,i){if(st.label==="ロック")ri=i;});
+    var add={label:"エナドリ割り",ml:350,abv:5};
+    if(ri>=0)d.subtypes.splice(ri,0,add);else d.subtypes.push(add);
+  }
+  if(!d.sizes.some(function(x){return x.label==="エナドリ割り";})){
+    var si=-1;
+    d.sizes.forEach(function(x,i){if(x.label==="ロック")si=i;});
+    var sz={label:"エナドリ割り",ml:350,abv:5};
+    if(si>=0)d.sizes.splice(si,0,sz);else d.sizes.push(sz);
+  }
+}
+var STRAIGHT_ML={whisky:[30,40],shochu:[45,25],imo:[45,25],mugi:[45,25],
+  awamori:[45,30],jasmineshochu:[45,20],brandy:[30,40]};
+function addStraight(drinks,lastChoice){
+  drinks.forEach(function(d){
+    var spec=STRAIGHT_ML[d.id];
+    if(!spec)return;
+    if(!d.subtypes){
+      var preset=subtypePreset(d.id);
+      if(!preset)return;
+      d.subtypes=preset.subtypes;
+      d.defSubtype=preset.defSubtype;
+      if(preset.subtypeSetsSize)d.subtypeSetsSize=true;
+    }
+    /* keep user-edited capacities: subtype amounts follow existing sizes */
+    if(d.subtypeSetsSize){
+      d.subtypes.forEach(function(st){
+        d.sizes.forEach(function(x){
+          if(x.label===st.label&&x.ml!=null){
+            st.ml=x.ml;if(x.abv!=null)st.abv=x.abv;}});});
+    }
+    if(!d.subtypes.some(function(st){return st.label==="ストレート";})){
+      var ri=-1;
+      d.subtypes.forEach(function(st,i){if(st.label==="ロック")ri=i;});
+      var add={label:"ストレート",ml:spec[0],abv:spec[1]};
+      if(ri>=0)d.subtypes.splice(ri+1,0,add);else d.subtypes.push(add);
+    }
+    if(d.subtypeSetsSize&&
+       !d.sizes.some(function(x){return x.label==="ストレート";})){
+      var si=-1;
+      d.sizes.forEach(function(x,i){if(x.label==="ロック")si=i;});
+      var sz={label:"ストレート",ml:spec[0],abv:spec[1]};
+      if(si>=0)d.sizes.splice(si+1,0,sz);else d.sizes.push(sz);
+    }
+    if(lastChoice&&lastChoice[d.id]&&!lastChoice[d.id].subtype){
+      var c=lastChoice[d.id];
+      var known=d.subtypes.some(function(st){return st.label===c.label;});
+      c.subtype=known?c.label:
+        (d.defSubtype>=0?d.subtypes[d.defSubtype].label:"ロック");
+    }
+  });
+}
+function cleanV11(drinks,entries,lastChoice){
+  var vodka=null,tequila=null,energysour=null;
+  drinks.forEach(function(d){
+    if(d.id==="vodka")vodka=d;
+    else if(d.id==="tequila")tequila=d;
+    else if(d.id==="energysour")energysour=d;
+    if(d.custom&&genreTitles().indexOf(d.genre)<0)d.genre="その他";
+  });
+  addEnergySubtype(vodka);
+  addEnergySubtype(tequila);
+  addStraight(drinks,lastChoice);
+  var vodkaName=vodka?vodka.name:"ウォッカ";
+  var sourName=energysour?energysour.name:"エナドリサワー";
+  function energyKind(subtype,label,name){
+    var kind=subtype||label||"";
+    if(kind)return kind;
+    if(name&&name.indexOf("ウォッカ割り")>=0)return "ウォッカ割り";
+    if(name&&name.indexOf("ビタミンドリンク")>=0)return "ビタミンドリンク割り";
+    if(name&&name.indexOf("焼酎割り")>=0)return "焼酎割り";
+    return "";
+  }
+  if(entries)entries.forEach(function(e){
+    if(e.drinkId!=="energy")return;
+    var kind=energyKind(e.subtype,e.label,e.name);
+    if(kind==="ウォッカ割り"){
+      e.drinkId="vodka";
+      e.name=vodkaName+"（エナドリ割り）";
+      e.subtype="エナドリ割り";e.label="エナドリ割り";
+      e.icon=vodka?vodka.icon:"i-vodka";
+      e.color=vodka?vodka.color:"#7ab8c9";
+    }else{
+      var sub=(kind.indexOf("ビタミン")>=0)?
+        "ビタミンドリンク":"エナジードリンク";
+      e.drinkId="energysour";
+      e.name=sourName+"（"+sub+"）";
+      e.subtype=sub;e.label=sub;
+      e.icon=energysour?energysour.icon:"i-energy";
+      e.color=energysour?energysour.color:"#e8b81d";
+    }
+  });
+  if(lastChoice&&lastChoice.energy){
+    var ec=lastChoice.energy;
+    var kind2=energyKind(ec.subtype,ec.label,"");
+    if(kind2==="ウォッカ割り"){
+      if(!lastChoice.vodka)lastChoice.vodka={label:"エナドリ割り",
+        ml:ec.ml||350,abv:ec.abv||5,subtype:"エナドリ割り",temp:""};
+    }else if(!lastChoice.energysour){
+      var sub2=(kind2.indexOf("ビタミン")>=0)?
+        "ビタミンドリンク":"エナジードリンク";
+      lastChoice.energysour={label:sub2,ml:ec.ml||350,
+        abv:ec.abv||5,subtype:sub2,temp:""};
+    }
+    delete lastChoice.energy;
+  }
+  return drinks.filter(function(d){return d.id!=="energy";});
+}
+/* keep homeOrder complete: unknown drinks (new presets, added or
+   imported drinks, drinks shown again) slot in next to their genre
+   neighbours in the default order instead of breaking the order */
+function ensureHomeOrder(st){
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  var seen={},order=[];
+  (Array.isArray(st.homeOrder)?st.homeOrder:[]).forEach(function(id){
+    if(have[id]&&!seen[id]){seen[id]=1;order.push(id);}});
+  var def=orderedDrinks(st.drinks).map(function(d){return d.id;});
+  def.forEach(function(id,idx){
+    if(seen[id])return;
+    var insertAt=-1,i,p;
+    for(i=idx-1;i>=0;i--){
+      p=order.indexOf(def[i]);
+      if(p>=0){insertAt=p+1;break;}
+    }
+    if(insertAt<0){
+      for(i=idx+1;i<def.length;i++){
+        p=order.indexOf(def[i]);
+        if(p>=0){insertAt=p;break;}
+      }
+    }
+    if(insertAt<0)insertAt=order.length;
+    order.splice(insertAt,0,id);seen[id]=1;
+  });
+  st.homeOrder=order;
+  return order;
+}
+function homeOrderedDrinks(drinks){
+  var pos={};
+  (state.homeOrder||[]).forEach(function(id,i){pos[id]=i;});
+  var defPos={};
+  orderedDrinks(state.drinks).forEach(function(d,i){defPos[d.id]=i;});
+  return drinks.slice().sort(function(a,b){
+    var pa=pos[a.id],pb=pos[b.id];
+    if(pa!=null&&pb!=null)return pa-pb;
+    if(pa!=null)return -1;
+    if(pb!=null)return 1;
+    return (defPos[a.id]||0)-(defPos[b.id]||0);
+  });
+}
+/* v0.12: マッコリカップを金色に。バッジ色も未編集なら金色へ。
+   記録・場所・設定・編集/非表示・自作・カスタム順番はそのまま保持 */
+function cleanV12(drinks,entries){
+  drinks.forEach(function(d){
+    if(d.id==="makgeolli"&&d.color==="#9aa8ad")d.color="#c9972f";});
+  if(entries)entries.forEach(function(e){
+    if(e.drinkId==="makgeolli"&&e.color==="#9aa8ad")e.color="#c9972f";});
+}
+function migrateV12(st){
+  if(st.presetV12)return;
+  cleanV12(st.drinks,st.entries);
+  st.presetV12=true;
+  st.version=12;
+}
+/* v0.14: サワー -> プレーンサワー、ウイスキーロック -> ウイスキー
+   （種類はロック/ストレートのまま）。過去記録も追従し、
+   ユーザーが名前を編集していたら尊重する。記録・場所・時刻・設定・
+   編集/非表示・自作・カスタム順番はそのまま保持 */
+function cleanV14(drinks,entries){
+  var sour=null,whisky=null;
+  drinks.forEach(function(d){
+    if(d.id==="sour")sour=d;
+    else if(d.id==="whisky")whisky=d;
+  });
+  var sourEdited=sour&&sour.name!=="サワー"&&sour.name!=="プレーンサワー";
+  if(sour&&!sourEdited)sour.name="プレーンサワー";
+  var whiskyEdited=whisky&&whisky.name!=="ウイスキーロック"&&
+    whisky.name!=="ウイスキー";
+  if(whisky&&!whiskyEdited){
+    whisky.name="ウイスキー";
+    if(whisky.sub==="ダブル")whisky.sub="ロック";
+  }
+  if(entries)entries.forEach(function(e){
+    if(e.drinkId==="sour"&&!sourEdited&&e.name==="サワー")
+      e.name="プレーンサワー";
+    if(e.drinkId==="whisky"&&!whiskyEdited&&
+       e.name.indexOf("ウイスキーロック")===0)
+      e.name="ウイスキー"+e.name.slice("ウイスキーロック".length);
+  });
+  return drinks;
+}
+function migrateV14(st){
+  if(st.presetV14)return;
+  cleanV14(st.drinks,st.entries);
+  st.presetV14=true;
+  st.version=14;
+}
+function migrateV11(st){
+  if(st.presetV11){ensureHomeOrder(st);return;}
+  var defaults={};
+  defaultDrinks().forEach(function(d){defaults[d.id]=d;});
+  var have={};
+  st.drinks.forEach(function(d){have[d.id]=d;});
+  if(!have.energysour&&defaults.energysour)
+    st.drinks.push(defaults.energysour);
+  st.drinks=cleanV11(st.drinks,st.entries,st.lastChoice);
+  ensureHomeOrder(st);
+  st.presetV11=true;
+  st.version=11;
+}
+
+/* ---------- state ---------- */
+function freshState(){
+  var drinks=orderedDrinks(defaultDrinks());
+  return {app:"drink-log",version:14,presetV3:true,presetV4:true,presetV5:true,presetV6:true,presetV7:true,presetV8:true,presetV9:true,presetV10:true,presetV11:true,presetV12:true,presetV14:true,entries:[],dayMemos:{},places:{},
+  drinks:drinks,homeOrder:drinks.map(function(d){return d.id;}),
+  settings:{dayStartHour:9,showTime:true},lastChoice:{}};}
+var state=freshState();
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var p=JSON.parse(raw);
+    if(p&&p.entries&&p.drinks){state=p;
+      state.entries=(Array.isArray(p.entries)?p.entries:[]).map(sanitizeEntry).filter(Boolean);
+      var dr=(Array.isArray(p.drinks)?p.drinks:[]).map(sanitizeDrink).filter(Boolean);
+      state.drinks=dr.length?dr:defaultDrinks();
+      state.dayMemos=sanitizeStrMap(p.dayMemos);
+      state.places=sanitizePlaces(p.places);
+      state.lastChoice=sanitizeLastChoice(p.lastChoice);
+      state.homeOrder=sanitizeHomeOrder(p.homeOrder);
+      state.settings=(p.settings&&typeof p.settings==="object")?p.settings:{};
+      state.settings.dayStartHour=Math.min(12,Math.max(0,Math.floor(sNum(state.settings.dayStartHour,9))));
+      if(typeof state.settings.showTime!=="boolean")state.settings.showTime=true;
+      migrateDayMemos(state);
+      state.presetV3=!!p.presetV3;
+      state.presetV4=!!p.presetV4;
+      state.presetV5=!!p.presetV5;
+      state.presetV6=!!p.presetV6;
+      state.presetV7=!!p.presetV7;
+      state.presetV8=!!p.presetV8;
+      state.presetV9=!!p.presetV9;
+      state.presetV10=!!p.presetV10;
+      state.presetV11=!!p.presetV11;
+      state.presetV12=!!p.presetV12;
+      state.presetV14=!!p.presetV14;
+      mergePresetsV3(state);
+      migrateV4(state);
+      migrateV5(state);
+      migrateV6(state);
+      migrateV7(state);
+      migrateV8(state);
+      migrateV9(state);
+      migrateV10(state);
+      migrateV11(state);
+      migrateV12(state);
+      migrateV14(state);
+      save();}}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtG(g){var r=Math.round(g*10)/10;return (r%1===0)?String(r):r.toFixed(1);}
+function calcG(ml,abv){return ml*abv*0.8/100;}
+function entryTimeStr(e){
+  if(!e.time||state.settings.showTime===false)return "";
+  var t=new Date(e.time);
+  if(isNaN(t.getTime()))return "";
+  return pad(t.getHours())+":"+pad(t.getMinutes());
+}
+
+/* ---------- dates ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parseKey(k){var a=k.split("-");return new Date(+a[0],+a[1]-1,+a[2]);}
+function addDays(k,n){var d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d);}
+function logicalToday(){
+  var d=new Date();d.setHours(d.getHours()-(state.settings.dayStartHour||0));
+  return keyOf(d);
+}
+var viewDate=logicalToday();
+var calCursor=viewDate.slice(0,7); /* YYYY-MM */
+var undoStack=[];
+
+function drinkById(id){for(var i=0;i<state.drinks.length;i++)if(state.drinks[i].id===id)return state.drinks[i];return null;}
+function entriesOn(k){return state.entries.filter(function(e){return e.date===k;})
+  .sort(function(a,b){return a.ts-b.ts;});}
+function choiceFor(d){
+  var c=state.lastChoice[d.id];
+  var subtype=null;
+  var temp=(d.id==="sake")?((c&&c.temp)||"冷酒"):"";
+  if(d.subtypes&&d.subtypes.length){
+    subtype=(c&&c.subtype)?c.subtype:
+      (d.defSubtype>=0?d.subtypes[d.defSubtype].label:"その他");
+    if(d.subtypeSetsSize){
+      var def=null;
+      d.subtypes.forEach(function(x){if(x.label===subtype)def=x;});
+      if(def&&def.ml!=null)
+        return {label:def.label,ml:def.ml,abv:def.abv,subtype:subtype,temp:temp};
+      if(c&&c.label)
+        return {label:c.label,ml:c.ml,abv:c.abv,subtype:subtype,temp:temp};
+      var f=d.subtypes[0];
+      return {label:"グラス",ml:f.ml,abv:f.abv,subtype:subtype,temp:temp};
+    }
+  }
+  if(c&&c.label)
+    return {label:c.label,ml:c.ml,abv:c.abv,subtype:subtype,temp:temp};
+  var s=d.sizes[d.stdIdx]||d.sizes[0];
+  return {label:s.label,ml:s.ml,abv:(s.abv!=null?s.abv:(d.defAbv||5)),
+    subtype:subtype,temp:temp};
+}
+/* grid: line1 = drink type, line2 = vessel/size.
+   日本酒（おちょこ） -> 日本酒 / おちょこ */
+function gridLabel(d){
+  var m=/^(.+?)（(.+?)）$/.exec(d.name);
+  if(m)return {nm:m[1],sb:m[2]};
+  return {nm:d.name,sb:subLabel(d)};
+}
+/* Names never break at a random spot: known long names break at a
+   meaningful boundary, custom names split near the middle (never before
+   small kana / ー), always within 2 lines; type shrinks to fit. */
+var NAME_BREAKS={
+  "グレープフルーツサワー":["グレープフルーツ","サワー"],
+  "ビアテイスト割り":["ビアテイスト","割り"],
+  "コーヒーリキュール":["コーヒー","リキュール"],
+  "カシスオレンジ":["カシス","オレンジ"],
+  "モスコミュール":["モスコ","ミュール"],
+  "クラフトビール":["クラフト","ビール"],
+  "プレーンサワー":["プレーン","サワー"],
+  "巨峰サワー":["巨峰","サワー"],
+  "白桃サワー":["白桃","サワー"],
+  "ゆずサワー":["ゆず","サワー"],
+  "りんごサワー":["りんご","サワー"],
+  "みかんサワー":["みかん","サワー"],
+  "乳酸菌サワー":["乳酸菌","サワー"],
+  "ジャスミン焼酎":["ジャスミン","焼酎"],
+  "ワインカクテル":["ワイン","カクテル"],
+  "ビアカクテル":["ビア","カクテル"],
+  "スポドリサワー":["スポドリ","サワー"],
+  "エナドリサワー":["エナドリ","サワー"]
+};
+function splitName(nm){
+  nm=String(nm||"");
+  if(NAME_BREAKS[nm])return NAME_BREAKS[nm].slice();
+  if(nm.length<=7)return [nm];
+  var sep=/[・\s]/.exec(nm.slice(2,nm.length-2));
+  if(sep){
+    var at=sep.index+2;
+    return [nm.slice(0,at),nm.slice(at+1)];
+  }
+  var bad="ゃゅょっぁぃぅぇぉャュョッァィゥェォー・）」』";
+  function cls(ch){
+    if(/[\u4e00-\u9fff]/.test(ch))return 1;
+    if(/[\u3040-\u309f]/.test(ch))return 2;
+    if(/[\u30a0-\u30ff]/.test(ch))return 3;
+    return 0;
+  }
+  var mid=nm.length/2,best=-1,bestScore=1e9;
+  for(var i=2;i<=nm.length-2;i++){
+    if(bad.indexOf(nm[i])>=0)continue;
+    if("（「『".indexOf(nm[i-1])>=0)continue;
+    /* prefer the middle, and a script change （漢字|カタカナ etc.) */
+    var score=Math.abs(i-mid)*2-(cls(nm[i-1])!==cls(nm[i])?4:0);
+    if(score<bestScore){bestScore=score;best=i;}
+  }
+  if(best<0)best=Math.ceil(mid);
+  return [nm.slice(0,best),nm.slice(best)];
+}
+function nmHtml(nm){
+  return splitName(nm).map(esc).join("<br>");
+}
+function nmClass(nm){
+  var lines=splitName(nm),n=0;
+  lines.forEach(function(l){if(l.length>n)n=l.length;});
+  return n>=10?"nm xxxlong":n>=9?"nm xxlong":n>=8?"nm xlong":n>=7?"nm long":"nm";
+}
+function subLabel(d){
+  var c=choiceFor(d);
+  if(d.can)return c.ml+"ml・"+c.abv+"%";
+  if(c.label===d.name)return d.sub||c.ml+"ml";
+  return c.label;
+}
+
+/* ---------- record ---------- */
+function commitEntry(d,c,memo,forToday){
+  if(viewDate>logicalToday())return null;
+  var now=new Date(),ts,time=null;
+  if(forToday){ts=now.getTime();time=now.toISOString();}
+  else{var base=parseKey(viewDate);base.setHours(20,0,0,0);
+    ts=base.getTime()+entriesOn(viewDate).length*60000;}
+  var entryName=d.name;
+  if(d.id==="sake"&&d.name==="日本酒")
+    entryName=sakeEntryName(c.label,c.ml,c.temp);
+  else if(c.subtype&&c.subtype!=="その他")
+    entryName=d.name+"（"+c.subtype+"）";
+  var e={id:uid(),drinkId:d.id,name:entryName,icon:d.icon,color:d.color,
+    date:viewDate,ts:ts,time:time,label:c.label,ml:c.ml,abv:c.abv,
+    subtype:c.subtype||"",temp:c.temp||"",
+    g:calcG(c.ml,c.abv),memo:memo||""};
+  state.entries.push(e);
+  state.lastChoice[d.id]={label:c.label,ml:c.ml,abv:c.abv,
+    subtype:c.subtype||"",temp:c.temp||""};
+  save();
+  undoStack.push({type:"add",id:e.id});
+  if(navigator.vibrate)navigator.vibrate(10);
+  closeSheet();renderToday();showToast(e);
+  return e;
+}
+function removeEntry(id,recordUndo){
+  var i=state.entries.findIndex(function(e){return e.id===id;});
+  if(i<0)return;
+  var e=state.entries[i];
+  state.entries.splice(i,1);save();
+  if(recordUndo!==false)undoStack.push({type:"remove",entry:e});
+  renderToday();
+}
+
+/* ---------- today view ---------- */
+var $=function(id){return document.getElementById(id);};
+function renderToday(){
+  var today=logicalToday();
+  if(viewDate>today)viewDate=today;
+  var d=parseKey(viewDate);
+  $("dateLabel").textContent=d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())+" "+WD[d.getDay()];
+  $("nextDay").disabled=(viewDate>=today);
+  $("backToday").classList.toggle("on",viewDate!==today);
+  $("heroDayWord").textContent=(viewDate===today)?"今日":(d.getMonth()+1)+"/"+d.getDate();
+
+  var list=entriesOn(viewDate);
+  $("pngBtn").disabled=!list.length;
+  var totG=list.reduce(function(s,e){return s+e.g;},0);
+  $("totCups").textContent=list.length;
+  $("totG").textContent=fmtG(totG);
+  $("todayBarLabel").textContent=(viewDate===today)?"今日":
+    (d.getMonth()+1)+"/"+d.getDate();
+  $("todayBarCups").textContent=list.length+"杯";
+  $("todayBarG").textContent=fmtG(totG);
+  $("undoBtn").classList.toggle("on",undoStack.length>0);
+
+  var counts={};
+  list.forEach(function(e){
+    var k=(e.drinkId==="ochoko"||e.drinkId==="go")?"sake":e.drinkId;
+    counts[k]=(counts[k]||0)+1;});
+
+  var grid=$("grid");grid.innerHTML="";
+  var gg=document.createElement("div");
+  gg.className="grid"+(orderMode?" ordermode":"");
+  homeOrderedDrinks(state.drinks.filter(function(dr){return !dr.hidden;}))
+  .forEach(function(dr){
+    var cell=document.createElement("div");
+    cell.className="cell"+(counts[dr.id]?" has":"");
+    cell.setAttribute("data-id",dr.id);
+    var gl=gridLabel(dr);
+    cell.innerHTML=
+      '<span class="badge" style="background:'+esc(dr.color)+'">'+(counts[dr.id]||0)+'</span>'+
+      '<button class="tap" aria-label="'+esc(dr.name)+'を記録">'+
+      '<svg class="ic"><use href="#'+esc(dr.icon)+'"/></svg>'+
+      '<div class="'+nmClass(gl.nm)+'"><span>'+nmHtml(gl.nm)+'</span></div>'+
+      '<div class="sb">'+esc(gl.sb)+'</div></button>';
+    cell.querySelector(".tap").addEventListener("click",function(){
+      if(orderMode||(dr.id===suppressTapId&&Date.now()-suppressTapAt<350))return;
+      openNew(dr);});
+    attachOrderHandlers(cell);
+    gg.appendChild(cell);
+  });
+  var add=document.createElement("div");add.className="cell addcell";
+  add.innerHTML='<button class="tap" aria-label="飲み物を追加"><div class="plusic">＋</div>'+
+    '<div class="nm"><span>追加</span></div><div class="sb">自分の飲み物</div></button>';
+  add.querySelector(".tap").addEventListener("click",function(){
+    if(orderMode)return;showView("set");openAddBox();});
+  gg.appendChild(add);
+  grid.appendChild(gg);
+
+  renderPlaces();
+
+  var el=$("entryList");el.innerHTML="";
+  if(!list.length){
+    el.innerHTML='<div class="empty">まだ記録がありません</div>';
+  }else{
+    list.slice().reverse().forEach(function(e){
+      var ts=entryTimeStr(e);
+      var row=document.createElement("button");row.className="entry";
+      row.innerHTML='<svg class="ic"><use href="#'+esc(e.icon)+'"/></svg>'+
+        '<span><span class="en">'+esc(e.name)+'</span>'+
+        '<div class="es">'+esc(e.label)+' ・ '+esc(e.ml)+'ml ・ '+esc(e.abv)+'%'+
+          (ts?' ・ '+ts:'')+'</div>'+
+        (e.memo?'<div class="em">'+esc(e.memo)+'</div>':'')+'</span>'+
+        '<span class="eg">約'+fmtG(e.g)+'g</span>';
+      row.addEventListener("click",function(){openAdjust(e.id);});
+      el.appendChild(row);
+    });
+  }
+  updateTodayBar();
+}
+/* fixed totals bar: only on the home view, only once the hero has
+   scrolled away, and never while rearranging (the order bar sits there) */
+function updateTodayBar(){
+  var bar=$("todayBar");if(!bar)return;
+  var show=$("view-today").classList.contains("on")&&
+    !(typeof orderMode!=="undefined"&&orderMode)&&window.scrollY>240;
+  bar.classList.toggle("on",show);
+}
+window.addEventListener("scroll",updateTodayBar,{passive:true});
+$("prevDay").addEventListener("click",function(){viewDate=addDays(viewDate,-1);closeSheet();renderToday();});
+$("nextDay").addEventListener("click",function(){
+  if(viewDate<logicalToday()){viewDate=addDays(viewDate,1);closeSheet();renderToday();}});
+$("backToday").addEventListener("click",function(){viewDate=logicalToday();closeSheet();renderToday();});
+$("undoBtn").addEventListener("click",function(){
+  var a=undoStack.pop();if(!a)return;
+  if(a.type==="add"){var i=state.entries.findIndex(function(e){return e.id===a.id;});
+    if(i>=0)state.entries.splice(i,1);}
+  else if(a.type==="remove"){state.entries.push(a.entry);}
+  save();closeSheet();renderToday();
+});
+var toastTimer=null,toastEntryId=null;
+function hideToast(){
+  $("toast").classList.remove("on");toastEntryId=null;
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null;}
+}
+function showToast(e){
+  toastEntryId=e.id;
+  $("toastMsg").textContent=e.name+"を記録しました";
+  $("toast").classList.add("on");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,4000);
+}
+$("toastUndo").addEventListener("click",function(){
+  var id=toastEntryId;hideToast();
+  if(!id)return;
+  undoStack=undoStack.filter(function(a){return !(a.type==="add"&&a.id===id);});
+  removeEntry(id,false);
+});
+function placesOf(k){
+  var list=state.places[k];
+  return (list&&list.length)?list.slice():[""];
+}
+function placeText(k){
+  var list=(state.places[k]||[]).filter(function(x){return x;});
+  if(list.length<=1)return list[0]||"";
+  return list.map(function(x,i){return (i+1)+"次会 "+x;}).join("・");
+}
+function renderPlaces(){
+  var ae=document.activeElement;
+  if(ae&&ae.classList&&ae.classList.contains("placeinput")&&
+     ae.getAttribute("data-date")===viewDate)return;
+  var list=placesOf(viewDate);
+  var box=$("placeList");box.innerHTML="";
+  list.forEach(function(name,i){
+    var row=document.createElement("div");row.className="placerow";
+    row.innerHTML='<span class="plabel">'+(i+1)+'次会</span>'+
+      '<input class="placeinput" data-date="'+viewDate+'" placeholder="店名・場所" '+
+      'aria-label="'+(i+1)+'次会の場所" value="'+esc(name)+'">'+
+      (list.length>1?'<button class="pdel" aria-label="'+(i+1)+'次会を削除">×</button>':"");
+    row.querySelector("input").addEventListener("input",function(){
+      var cur=placesOf(viewDate);
+      cur[i]=this.value;
+      if(cur.length===1&&!cur[0])delete state.places[viewDate];
+      else state.places[viewDate]=cur;
+      save();
+    });
+    var del=row.querySelector(".pdel");
+    if(del)del.addEventListener("click",function(){
+      var cur=placesOf(viewDate);
+      cur.splice(i,1);
+      if(!cur.length||(cur.length===1&&!cur[0]))delete state.places[viewDate];
+      else state.places[viewDate]=cur;
+      save();renderPlaces();
+    });
+    box.appendChild(row);
+  });
+  $("addPlaceBtn").textContent="＋ "+(list.length+1)+"次会を追加";
+}
+$("addPlaceBtn").addEventListener("click",function(){
+  var cur=placesOf(viewDate);
+  cur.push("");
+  state.places[viewDate]=cur;
+  save();renderPlaces();
+  var inputs=document.querySelectorAll(".placeinput");
+  if(inputs.length)inputs[inputs.length-1].focus();
+});
+
+/* ---------- adjust sheet (size / abv / memo for one entry) ---------- */
+function closeSheet(){$("sheetWrap").classList.remove("on");}
+$("sheetBg").addEventListener("click",closeSheet);
+function openSheet(html){$("sheetIn").innerHTML=html;$("sheetWrap").classList.add("on");}
+
+function chipsHtml(d,cur){
+  var html="";
+  if(d.subtypes&&d.subtypes.length){
+    var curSub=cur.subtype||"その他";
+    html+='<div class="chips"><span class="lab">種類</span>'+
+      d.subtypes.map(function(st,i){
+        return '<button class="chip'+(st.label===curSub?" sel":"")+
+          '" data-subtype="'+i+'">'+esc(st.label)+
+          (st.ml!=null?"<small>"+st.ml+"ml・"+st.abv+"%</small>":"")+'</button>';
+      }).join("")+
+      '<button class="chip'+(curSub==="その他"?" sel":"")+
+      '" data-subtype="-1">その他</button></div>';
+  }
+  if(!d.subtypeSetsSize&&(d.sizes.length>1||d.can)){
+    html+='<div class="chips"><span class="lab">'+(d.can?"容量":"サイズ")+'</span>'+
+      d.sizes.map(function(s,i){
+        return '<button class="chip'+(s.label===cur.label&&s.ml===cur.ml?" sel":"")+
+          '" data-size="'+i+'">'+esc(s.label)+
+          (d.can?"":"<small>"+s.ml+"ml</small>")+'</button>';
+      }).join("")+'</div>';
+  }
+  if(d.id==="sake"){
+    html+='<div class="chips"><span class="lab">温度</span>'+
+      ["冷酒","熱燗"].map(function(t){
+        return '<button class="chip'+(cur.temp===t?" sel":"")+
+          '" data-temp="'+t+'">'+t+'</button>';
+      }).join("")+'</div>';
+  }
+  if(d.can&&d.abvs){
+    html+='<div class="chips"><span class="lab">度数</span>'+
+      d.abvs.map(function(a){
+        return '<button class="chip'+(a===cur.abv?" sel":"")+'" data-abv="'+a+'">'+a+'%</button>';
+      }).join("")+'</div>';
+  }
+  return html;
+}
+function syncChips(d,cur){
+  document.querySelectorAll("[data-subtype]").forEach(function(b){
+    var i=+b.getAttribute("data-subtype");
+    var lab=i<0?"その他":d.subtypes[i].label;
+    b.classList.toggle("sel",lab===(cur.subtype||"その他"));});
+  document.querySelectorAll("[data-size]").forEach(function(b){
+    var s=d.sizes[+b.getAttribute("data-size")];
+    b.classList.toggle("sel",s.label===cur.label&&s.ml===cur.ml);});
+  document.querySelectorAll("[data-abv]").forEach(function(b){
+    b.classList.toggle("sel",+b.getAttribute("data-abv")===cur.abv);});
+  document.querySelectorAll("[data-temp]").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-temp")===cur.temp);});
+}
+function wireChips(d,cur,onChange){
+  document.querySelectorAll("[data-subtype]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.getAttribute("data-subtype");
+      if(i<0){
+        cur.subtype="その他";
+        if(d.subtypeSetsSize){
+          var f=d.subtypes[0];
+          cur.label="グラス";cur.ml=f.ml;cur.abv=f.abv;
+        }
+      }else{
+        var st=d.subtypes[i];
+        cur.subtype=st.label;
+        if(st.ml!=null){cur.label=st.label;cur.ml=st.ml;cur.abv=st.abv;}
+      }
+      onChange("subtype");
+    });
+  });
+  document.querySelectorAll("[data-size]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var s=d.sizes[+b.getAttribute("data-size")];
+      cur.label=s.label;cur.ml=s.ml;
+      var subDef=null;
+      if(d.subtypes)d.subtypes.forEach(function(x){
+        if(x.label===cur.subtype)subDef=x;});
+      if(s.abv!=null&&!(subDef&&subDef.abv!=null))cur.abv=s.abv;
+      onChange("size");
+    });
+  });
+  document.querySelectorAll("[data-abv]").forEach(function(b){
+    b.addEventListener("click",function(){cur.abv=+b.getAttribute("data-abv");onChange("abv");});
+  });
+  document.querySelectorAll("[data-temp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      cur.temp=b.getAttribute("data-temp");onChange("temp");});
+  });
+}
+function sheetHead(icon,name,gId,closeId){
+  return '<div class="sh"><svg class="ic"><use href="#'+esc(icon)+'"/></svg>'+
+    '<div><div class="st">'+esc(name)+'</div>'+
+    '<div class="sg" id="'+gId+'"></div></div>'+
+    '<button class="close" id="'+closeId+'" aria-label="閉じる">✕</button></div>';
+}
+
+/* tap a drink: choose size/abv/memo first, count only on 完了 */
+function openNew(d){
+  if(viewDate>logicalToday())return;
+  var forToday=(viewDate===logicalToday());
+  var c0=choiceFor(d);
+  var cur={label:c0.label,ml:c0.ml,abv:c0.abv,subtype:c0.subtype,temp:c0.temp||""};
+  openSheet(sheetHead(d.icon,d.name,"newG","newClose")+chipsHtml(d,cur)+
+    '<input class="memo" id="newMemo" placeholder="メモ（銘柄など）">'+
+    '<div class="btnrow"><button class="btn ghost" id="newCancel">キャンセル</button>'+
+    '<button class="btn" id="newDone">完了</button></div>');
+  function refresh(){
+    $("newG").textContent=
+      ((cur.subtype&&cur.subtype!=="その他"&&cur.subtype!==cur.label)?
+        cur.subtype+" ・ ":"")+
+      (cur.temp?cur.temp+" ・ ":"")+
+      cur.label+" ・ "+cur.ml+"ml ・ "+cur.abv+
+      "% ・ 純アルコール約"+fmtG(calcG(cur.ml,cur.abv))+"g";
+    syncChips(d,cur);
+  }
+  wireChips(d,cur,refresh);
+  $("newClose").addEventListener("click",closeSheet);
+  $("newCancel").addEventListener("click",closeSheet);
+  $("newDone").addEventListener("click",function(){
+    commitEntry(d,cur,$("newMemo").value,forToday);
+  });
+  refresh();
+}
+
+function openAdjust(entryId){
+  var e=state.entries.find(function(x){return x.id===entryId;});
+  if(!e)return;
+  var d=drinkById(e.drinkId);
+  if(!d&&(e.drinkId==="ochoko"||e.drinkId==="go"))d=drinkById("sake");
+  if(d&&d.subtypes&&!e.subtype)e.subtype="その他";
+  openSheet(sheetHead(e.icon,e.name,"adjG","adjClose")+(d?chipsHtml(d,e):"")+
+    '<input class="memo" id="adjMemo" placeholder="メモ（銘柄など）" value="'+esc(e.memo||"")+'">'+
+    '<button class="del" id="adjDel">この記録を削除</button>');
+
+  function refresh(){
+    var ts=entryTimeStr(e);
+    $("adjG").textContent=e.label+" ・ "+e.ml+"ml ・ "+e.abv+"% ・ 純アルコール約"+fmtG(e.g)+"g"+
+      (ts?" ・ "+ts:"");
+    if(d)syncChips(d,e);
+  }
+  function apply(kind){
+    e.g=calcG(e.ml,e.abv);
+    if(d&&d.id==="sake"&&d.name==="日本酒"&&/^日本酒（/.test(e.name)){
+      e.name=sakeEntryName(e.label,e.ml,e.temp);
+      var st=document.querySelector(".sheet .st");
+      if(st)st.textContent=e.name;
+    }
+    if(kind==="subtype"&&d&&d.subtypes){
+      e.name=(e.subtype&&e.subtype!=="その他")?
+        d.name+"（"+e.subtype+"）":d.name;
+      var st2=document.querySelector(".sheet .st");
+      if(st2)st2.textContent=e.name;
+    }
+    if(d)state.lastChoice[d.id]={label:e.label,ml:e.ml,abv:e.abv,
+      subtype:e.subtype||"",temp:e.temp||""};
+    save();refresh();renderToday();
+  }
+  if(d)wireChips(d,e,apply);
+  $("adjMemo").addEventListener("input",function(){e.memo=this.value;save();renderToday();});
+  $("adjClose").addEventListener("click",closeSheet);
+  $("adjDel").addEventListener("click",function(){closeSheet();removeEntry(e.id);});
+  refresh();
+}
+
+/* ---------- calendar + ranking ---------- */
+function monthEntries(ym){return state.entries.filter(function(e){return e.date.slice(0,7)===ym;});}
+function renderCal(){
+  var y=+calCursor.slice(0,4),m=+calCursor.slice(5,7);
+  $("monthLabel").textContent=y+"年 "+m+"月";
+  var first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
+  var today=logicalToday();
+  var byDate={};
+  monthEntries(calCursor).forEach(function(e){
+    (byDate[e.date]=byDate[e.date]||[]).push(e);});
+
+  var cal=$("cal");cal.innerHTML="";
+  WD.forEach(function(w,i){
+    var c=document.createElement("div");
+    c.className="wd"+(i===0?" sun":i===6?" sat":"");c.textContent=w;cal.appendChild(c);
+  });
+  for(var i=0;i<first.getDay();i++){var sp=document.createElement("div");cal.appendChild(sp);}
+  for(var day=1;day<=days;day++){
+    (function(day){
+      var k=y+"-"+pad(m)+"-"+pad(day);
+      var list=byDate[k]||[];
+      var g=list.reduce(function(s,e){return s+e.g;},0);
+      /* that day's most-drunk drink gets the cell icon
+         (日本酒 counts おちょこ+1合 together) */
+      var cnt={},topIcon=null,topN=0;
+      list.forEach(function(e){
+        var kk=(e.drinkId==="ochoko"||e.drinkId==="go")?"sake":e.drinkId;
+        cnt[kk]=(cnt[kk]||0)+1;
+        if(cnt[kk]>topN){topN=cnt[kk];topIcon=e.icon;}});
+      var cell=document.createElement("button");
+      cell.className="day"+(list.length?" has":"")+(k===today?" today":"")+(k>today?" future":"");
+      cell.innerHTML='<span class="dn">'+day+'</span>'+
+        (topIcon?'<svg class="dic"><use href="#'+esc(topIcon)+'"/></svg>'
+                :'<div class="dicsp"></div>')+
+        '<div class="dc">'+(list.length?list.length+"杯・"+fmtG(g)+"g":"")+'</div>';
+      if(k<=today)cell.addEventListener("click",function(){
+        viewDate=k;showView("today");renderToday();window.scrollTo(0,0);});
+      cal.appendChild(cell);
+    })(day);
+  }
+
+  /* month summary */
+  var drankDays=Object.keys(byDate).length;
+  var all=monthEntries(calCursor);
+  var totG=all.reduce(function(s,e){return s+e.g;},0);
+  var elapsed;
+  if(calCursor<today.slice(0,7))elapsed=days;
+  else if(calCursor===today.slice(0,7))elapsed=+today.slice(8,10);
+  else elapsed=0;
+  $("monthPngBtn").disabled=!all.length;
+  $("yearPngBtn").disabled=!state.entries.some(function(e){
+    return e.date.slice(0,4)===calCursor.slice(0,4);});
+  $("monthSum").innerHTML=
+    '<div><div class="v">'+drankDays+'<small> 日</small></div><div class="k">飲んだ日</div></div>'+
+    '<div><div class="v">'+all.length+'<small> 杯</small></div><div class="k">合計</div></div>'+
+    '<div><div class="v">'+fmtG(totG)+'<small> g</small></div><div class="k">純アルコール</div></div>'+
+    '<div><div class="v">'+Math.max(0,elapsed-drankDays)+'<small> 日</small></div><div class="k">飲まなかった日</div></div>';
+
+  /* ranking: top 5 days by pure alcohol */
+  var rows=Object.keys(byDate).map(function(k){
+    var list=byDate[k];
+    var g=list.reduce(function(s,e){return s+e.g;},0);
+    var byName={},order=[];
+    list.forEach(function(e){
+      if(!byName[e.name]){byName[e.name]=0;order.push(e.name);}
+      byName[e.name]++;});
+    var memo=placeText(k);
+    return {date:k,cups:list.length,g:g,
+      breakdown:order.map(function(n){return n+"×"+byName[n];}).join("・"),
+      memo:memo||""};
+  }).sort(function(a,b){return b.g-a.g||b.cups-a.cups;}).slice(0,5);
+
+  var rk=$("ranking");rk.innerHTML="";
+  if(!rows.length){rk.innerHTML='<div class="empty">この月の記録はまだありません</div>';return;}
+  rows.forEach(function(r,i){
+    var d=parseKey(r.date);
+    var row=document.createElement("button");row.className="rank";
+    row.innerHTML='<span class="r">'+(i+1)+'</span>'+
+      '<span><span class="rd">'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[d.getDay()]+'）</span>'+
+      '<div class="rb">'+esc(r.breakdown)+(r.memo?"<br>"+esc(r.memo):"")+'</div></span>'+
+      '<span class="rg"><b>約'+fmtG(r.g)+'g</b><span>'+r.cups+'杯</span></span>';
+    row.addEventListener("click",function(){
+      viewDate=r.date;showView("today");renderToday();window.scrollTo(0,0);});
+    rk.appendChild(row);
+  });
+}
+function shiftMonth(n){
+  var y=+calCursor.slice(0,4),m=+calCursor.slice(5,7)+n;
+  if(m<1){m=12;y--;}if(m>12){m=1;y++;}
+  calCursor=y+"-"+pad(m);renderCal();
+}
+$("prevMonth").addEventListener("click",function(){shiftMonth(-1);});
+$("nextMonth").addEventListener("click",function(){shiftMonth(1);});
+
+/* ---------- search: place / brand memo / drink name ---------- */
+var searchQuery="";
+function renderSearch(){
+  var box=$("searchResults");box.innerHTML="";
+  var q=searchQuery.trim().toLowerCase();
+  if(!q){
+    box.innerHTML='<div class="empty">場所・銘柄・お酒の名前で探せます</div>';
+    return;
+  }
+  var dates={};
+  state.entries.forEach(function(e){
+    var hay=(e.name+" "+(e.memo||"")+" "+
+      (state.places[e.date]||[]).join(" ")).toLowerCase();
+    if(hay.indexOf(q)>=0)(dates[e.date]=dates[e.date]||[]).push(e);
+  });
+  /* a place match on a day with no entries still finds the day */
+  Object.keys(state.places).forEach(function(k){
+    if(dates[k])return;
+    if((state.places[k]||[]).join(" ").toLowerCase().indexOf(q)>=0)
+      dates[k]=entriesOn(k);
+  });
+  var keys=Object.keys(dates).sort().reverse();
+  if(!keys.length){
+    box.innerHTML='<div class="empty">見つかりませんでした</div>';
+    return;
+  }
+  keys.slice(0,100).forEach(function(k){
+    var matched=dates[k],all=entriesOn(k);
+    var byName={},order=[],memos=[];
+    matched.forEach(function(e){
+      if(!byName[e.name]){byName[e.name]=0;order.push(e.name);}
+      byName[e.name]++;
+      if(e.memo&&memos.indexOf(e.memo)<0)memos.push(e.memo);
+    });
+    var g=all.reduce(function(s,e){return s+e.g;},0);
+    var d=parseKey(k),place=placeText(k);
+    var row=document.createElement("button");row.className="srow";
+    row.innerHTML='<span><span class="sd">'+d.getFullYear()+"年"+
+        (d.getMonth()+1)+"月"+d.getDate()+"日（"+WD[d.getDay()]+"）</span>"+
+      (place?'<div class="sp">'+esc(place)+"</div>":"")+
+      '<div class="sb2">'+
+        esc(order.map(function(n){return n+"×"+byName[n];}).join("・")||
+            "記録なし")+
+        (memos.length?"<br>"+esc(memos.join("・")):"")+"</div></span>"+
+      '<span class="sg"><b>'+all.length+'杯</b><span>約'+fmtG(g)+"g</span></span>";
+    row.addEventListener("click",function(){
+      viewDate=k;showView("today");window.scrollTo(0,0);});
+    box.appendChild(row);
+  });
+  if(keys.length>100){
+    var note=document.createElement("div");note.className="empty";
+    note.textContent="新しい100日分を表示しています";
+    box.appendChild(note);
+  }
+}
+$("searchInput").addEventListener("input",function(){
+  searchQuery=this.value;renderSearch();});
+
+/* ---------- settings ---------- */
+var masterQuery="";
+function renderSettings(){
+  var sel=$("dayStartSel");
+  if(!sel.options.length){
+    for(var h=0;h<=12;h++){
+      var o=document.createElement("option");o.value=h;
+      o.textContent=(h===0?"AM 0時（深夜0時）":"AM "+h+"時");
+      sel.appendChild(o);
+    }
+  }
+  sel.value=state.settings.dayStartHour;
+  var stBtn=$("showTimeBtn"),showTime=state.settings.showTime!==false;
+  stBtn.textContent=showTime?"ON":"OFF";
+  stBtn.classList.toggle("off",!showTime);
+  stBtn.setAttribute("aria-pressed",showTime?"true":"false");
+
+  var list=$("masterList");list.innerHTML="";
+  var mq=masterQuery.trim().toLowerCase();
+  var shownAny=false;
+  genreGroups(state.drinks).forEach(function(g){
+    var drinks=mq?g.drinks.filter(function(d){
+      return d.name.toLowerCase().indexOf(mq)>=0;}):g.drinks;
+    if(!drinks.length)return;
+    shownAny=true;
+    var gh=document.createElement("div");gh.className="mgenre";
+    gh.textContent=g.title;list.appendChild(gh);
+    drinks.forEach(function(d){
+    var wrap=document.createElement("div");
+    wrap.setAttribute("data-drink-id",d.id);
+    var row=document.createElement("div");
+    row.className="mrow"+(d.hidden?" hidden-drink":"");
+    /* settings shows drink types only: capacity/abv are chosen in the
+       record sheet, not edited here */
+    row.innerHTML='<button class="medit" aria-label="'+esc(d.name)+'を編集">'+
+      '<svg class="ic"><use href="#'+esc(d.icon)+'"/></svg>'+
+      '<span><span class="mn">'+esc(d.name)+'</span></span></button>'+
+      '<button class="vis'+(d.hidden?" off":"")+'">'+(d.hidden?"非表示":"表示中")+'</button>';
+    row.querySelector(".vis").addEventListener("click",function(ev){
+      ev.stopPropagation();d.hidden=!d.hidden;
+      ensureHomeOrder(state);
+      save();renderSettings();renderToday();});
+    row.querySelector(".medit").addEventListener("click",function(){
+      var box=wrap.querySelector(".editbox");
+      var was=box.classList.contains("on");
+      document.querySelectorAll("#masterList .editbox.on").forEach(function(b){b.classList.remove("on");});
+      if(!was)box.classList.add("on");
+    });
+    wrap.appendChild(row);
+
+    var box=document.createElement("div");box.className="editbox";
+    box.innerHTML=
+      '<div class="frow"><label>名前<input data-f="name" value="'+esc(d.name)+'"></label></div>'+
+      (d.custom?
+        '<div class="frow"><label>ジャンル<select data-f="genre">'+
+        GENRES.map(function(gg){
+          return '<option value="'+esc(gg.title)+'"'+
+            (genreOf(d)===gg.title?" selected":"")+'>'+esc(gg.title)+'</option>';
+        }).join("")+'</select></label></div>':"")+
+      '<div class="btnrow"><button class="btn" data-act="save">保存</button>'+
+      '<button class="btn danger" data-act="del">削除</button></div>';
+    box.querySelector('[data-act="save"]').addEventListener("click",function(){
+      var name=box.querySelector('[data-f="name"]').value.trim();
+      if(name)d.name=name;
+      var genreSel=box.querySelector('[data-f="genre"]');
+      if(d.custom&&genreSel&&genreTitles().indexOf(genreSel.value)>=0)
+        d.genre=genreSel.value;
+      save();renderSettings();renderToday();
+    });
+    var delBtn=box.querySelector('[data-act="del"]');
+    delBtn.addEventListener("click",function(){
+      if(delBtn.dataset.armed){
+        state.drinks=state.drinks.filter(function(x){return x.id!==d.id;});
+        state.homeOrder=(state.homeOrder||[]).filter(function(id){return id!==d.id;});
+        delete state.lastChoice[d.id];
+        save();renderSettings();renderToday();
+      }else{
+        delBtn.dataset.armed="1";delBtn.textContent="本当に削除する";
+        setTimeout(function(){delete delBtn.dataset.armed;delBtn.textContent="削除";},3000);
+      }
+    });
+    wrap.appendChild(box);
+    list.appendChild(wrap);
+    });
+  });
+  if(mq&&!shownAny)
+    list.innerHTML='<div class="empty">見つかりませんでした</div>';
+}
+$("masterSearch").addEventListener("input",function(){
+  masterQuery=this.value;renderSettings();});
+$("dayStartSel").addEventListener("change",function(){
+  state.settings.dayStartHour=+this.value;save();
+  viewDate=logicalToday();renderToday();renderCal();
+});
+$("showTimeBtn").addEventListener("click",function(){
+  state.settings.showTime=(state.settings.showTime===false);
+  save();renderSettings();renderToday();
+});
+
+/* add drink */
+var addSel={icon:"i-mug",color:COLORS[0],genre:"その他"};
+function openAddBox(){
+  var box=$("addBox");
+  box.classList.add("on");
+  box.innerHTML=
+    '<div class="frow"><label>名前<input id="newName" placeholder="例: 梅酒ロック"></label></div>'+
+    '<div class="frow"><label>ジャンル<select id="newGenre">'+
+    GENRES.map(function(gg){
+      return '<option value="'+esc(gg.title)+'"'+
+        (addSel.genre===gg.title?" selected":"")+'>'+esc(gg.title)+'</option>';
+    }).join("")+'</select></label></div>'+
+    '<div class="frow"><label>容量 ml<input id="newMl" type="number" inputmode="decimal" min="1" value="350"></label>'+
+    '<label>度数 %<input id="newAbv" type="number" inputmode="decimal" min="0" step="0.1" value="5"></label></div>'+
+    '<div class="note">アイコン</div><div class="iconpick" id="iconPick"></div>'+
+    '<div class="note">バッジの色</div><div class="swatches" id="colorPick"></div>'+
+    '<div class="btnrow"><button class="btn" id="newSave">追加する</button>'+
+    '<button class="btn ghost" id="newCancel">やめる</button></div>';
+  var ip=$("iconPick");
+  ICONS.forEach(function(ic){
+    var b=document.createElement("button");
+    b.innerHTML='<svg class="ic"><use href="#'+ic+'"/></svg>';
+    b.className=(ic===addSel.icon?"sel":"");
+    b.setAttribute("aria-pressed",ic===addSel.icon?"true":"false");
+    b.addEventListener("click",function(){
+      addSel.icon=ic;
+      ip.querySelectorAll("button").forEach(function(x){
+        x.classList.remove("sel");x.setAttribute("aria-pressed","false");});
+      b.classList.add("sel");b.setAttribute("aria-pressed","true");});
+    ip.appendChild(b);
+  });
+  var cp=$("colorPick");
+  COLORS.forEach(function(c){
+    var b=document.createElement("button");
+    b.style.background=c;b.className=(c===addSel.color?"sel":"");
+    b.setAttribute("aria-label","色 "+c);
+    b.addEventListener("click",function(){
+      addSel.color=c;
+      cp.querySelectorAll("button").forEach(function(x){x.classList.remove("sel");});
+      b.classList.add("sel");});
+    cp.appendChild(b);
+  });
+  $("newCancel").addEventListener("click",function(){box.classList.remove("on");box.innerHTML="";});
+  $("newSave").addEventListener("click",function(){
+    var name=$("newName").value.trim();
+    var ml=parseFloat($("newMl").value),abv=parseFloat($("newAbv").value);
+    if(!name){$("newName").focus();return;}
+    if(!(ml>0))ml=350;if(!(abv>=0))abv=5;
+    var genre=$("newGenre").value;
+    if(genreTitles().indexOf(genre)<0)genre="その他";
+    addSel.genre=genre;
+    var nd={id:"c"+uid(),icon:addSel.icon,name:name,sub:ml+"ml",
+      color:addSel.color,sizes:[{label:ml+"ml",ml:ml,abv:abv}],stdIdx:0,
+      hidden:false,custom:true,genre:genre};
+    state.drinks.push(nd);
+    ensureHomeOrder(state);
+    masterQuery="";$("masterSearch").value="";
+    save();box.classList.remove("on");box.innerHTML="";
+    /* stay on the settings screen and show the drink just added */
+    renderSettings();renderToday();
+    var addedRow=document.querySelector(
+      '[data-drink-id="'+nd.id+'"] .mrow');
+    if(addedRow){
+      addedRow.classList.add("newflash");
+      addedRow.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  });
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("addDrinkBtn").addEventListener("click",openAddBox);
+
+/* ---------- export / import ---------- */
+$("exportBtn").addEventListener("click",function(){
+  var data=JSON.stringify(state,null,2);
+  var blob=new Blob([data],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="drink-log-"+logicalToday().replace(/-/g,"")+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+});
+$("importBtn").addEventListener("click",function(){$("importFile").click();});
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0];this.value="";
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var data;
+    try{data=JSON.parse(reader.result);}catch(e){data=null;}
+    if(!data||!Array.isArray(data.entries)||!Array.isArray(data.drinks)){
+      openSheet('<div class="st">読み込めませんでした</div>'+
+        '<p class="dlgmsg">DRINK LOGのJSONファイルではないようです。</p>'+
+        '<div class="btnrow"><button class="btn ghost" onclick="document.getElementById(\'sheetWrap\').classList.remove(\'on\')">閉じる</button></div>');
+      return;
+    }
+    var days={};data.entries.forEach(function(e){days[e.date]=1;});
+    openSheet('<div class="st">JSONを読み込む</div>'+
+      '<p class="dlgmsg">記録 <b>'+data.entries.length+'杯</b>（'+Object.keys(days).length+'日分）、'+
+      '飲み物 <b>'+data.drinks.length+'種</b> が入っています。<br>'+
+      'マージなら今のデータに足します（同じ記録は二重になりません）。'+
+      '置換なら今のデータを消して入れ替えます。</p>'+
+      '<div class="btnrow"><button class="btn" id="impMerge">マージ</button>'+
+      '<button class="btn ghost" id="impReplace">置換</button></div>'+
+      '<button class="del" id="impCancel">キャンセル</button>');
+    $("impCancel").addEventListener("click",closeSheet);
+    $("impMerge").addEventListener("click",function(){mergeData(data);closeSheet();afterImport();});
+    $("impReplace").addEventListener("click",function(){
+      state=normalize(data);save();closeSheet();afterImport();});
+  };
+  reader.readAsText(f);
+});
+function normalize(data){
+  var s=freshState();
+  s.entries=(data.entries||[]).map(sanitizeEntry).filter(Boolean);
+  s.dayMemos=sanitizeStrMap(data.dayMemos);
+  s.places=sanitizePlaces(data.places);
+  var dr=(data.drinks||[]).map(sanitizeDrink).filter(Boolean);
+  s.drinks=dr.length?dr:defaultDrinks();
+  s.settings={dayStartHour:9,showTime:true};
+  if(data.settings&&typeof data.settings==="object"){
+    s.settings.dayStartHour=Math.min(12,Math.max(0,
+      Math.floor(sNum(data.settings.dayStartHour,9))));
+    if(typeof data.settings.showTime==="boolean")
+      s.settings.showTime=data.settings.showTime;}
+  s.lastChoice=sanitizeLastChoice(data.lastChoice);
+  s.homeOrder=sanitizeHomeOrder(data.homeOrder);
+  migrateDayMemos(s);
+  s.presetV3=!!data.presetV3;
+  s.presetV4=!!data.presetV4;
+  s.presetV5=!!data.presetV5;
+  s.presetV6=!!data.presetV6;
+  s.presetV7=!!data.presetV7;
+  s.presetV8=!!data.presetV8;
+  s.presetV9=!!data.presetV9;
+  s.presetV10=!!data.presetV10;
+  s.presetV11=!!data.presetV11;
+  s.presetV12=!!data.presetV12;
+  s.presetV14=!!data.presetV14;
+  mergePresetsV3(s);
+  migrateV4(s);
+  migrateV5(s);
+  migrateV6(s);
+  migrateV7(s);
+  migrateV8(s);
+  migrateV9(s);
+  migrateV10(s);
+  migrateV11(s);
+  migrateV12(s);
+  migrateV14(s);
+  return s;
+}
+function mergeData(data){
+  var impEntries=(data.entries||[]).map(sanitizeEntry).filter(Boolean);
+  var impDrinks=cleanV4((data.drinks||[]).map(sanitizeDrink).filter(Boolean),impEntries,null);
+  var curHoppy=drinkById("hoppy");
+  var hoppyCustom=(curHoppy&&curHoppy.name!=="ホッピー"&&
+    curHoppy.name!=="ビアテイスト割り")?curHoppy.name:null;
+  var curTomato=drinkById("tomato");
+  var tomatoCustom=(curTomato&&curTomato.name!=="トマトハイ"&&
+    curTomato.name!=="トマトサワー")?curTomato.name:null;
+  var curVodka=drinkById("vodka"),curSour=drinkById("energysour");
+  cleanV5(impDrinks,impEntries);
+  impDrinks=cleanV6(impDrinks,null);
+  impDrinks=cleanV8(impDrinks);
+  impDrinks=cleanV9(impDrinks,null);
+  impDrinks=cleanV10(impDrinks,impEntries,null);
+  impDrinks=cleanV11(impDrinks,impEntries,null);
+  cleanV12(impDrinks,impEntries);
+  var curSour=drinkById("sour"),curWhisky=drinkById("whisky");
+  var sourCustom=(curSour&&curSour.name!=="サワー"&&
+    curSour.name!=="プレーンサワー")?curSour.name:null;
+  var whiskyCustom=(curWhisky&&curWhisky.name!=="ウイスキーロック"&&
+    curWhisky.name!=="ウイスキー")?curWhisky.name:null;
+  cleanV14(impDrinks,impEntries);
+  if(sourCustom)impEntries.forEach(function(e){
+    if(e.drinkId==="sour"&&e.name==="プレーンサワー")e.name=sourCustom;});
+  if(whiskyCustom)impEntries.forEach(function(e){
+    if(e.drinkId==="whisky"&&e.name.indexOf("ウイスキー")===0)
+      e.name=whiskyCustom+e.name.slice("ウイスキー".length);});
+  if(hoppyCustom)impEntries.forEach(function(e){
+    if(e.drinkId==="hoppy"&&e.name==="ビアテイスト割り")e.name=hoppyCustom;});
+  if(tomatoCustom)impEntries.forEach(function(e){
+    if(e.drinkId==="tomato"&&e.name==="トマトサワー")e.name=tomatoCustom;});
+  if(curVodka&&curVodka.name!=="ウォッカ")impEntries.forEach(function(e){
+    if(e.drinkId==="vodka"&&e.subtype==="エナドリ割り"&&
+       e.name==="ウォッカ（エナドリ割り）")
+      e.name=curVodka.name+"（エナドリ割り）";});
+  if(curSour&&curSour.name!=="エナドリサワー")impEntries.forEach(function(e){
+    var m=/^エナドリサワー（(.+)）$/.exec(e.name);
+    if(e.drinkId==="energysour"&&m)e.name=curSour.name+"（"+m[1]+"）";});
+  var ids={};
+  state.entries.forEach(function(e){ids[e.id]=1;});
+  impEntries.forEach(function(e){
+    if(!ids[e.id]){state.entries.push(e);ids[e.id]=1;}
+  });
+  var dm=sanitizeStrMap(data.dayMemos);
+  Object.keys(dm).forEach(function(k){
+    if(!state.dayMemos[k])state.dayMemos[k]=dm[k];
+    else if(state.dayMemos[k].indexOf(dm[k])<0)
+      state.dayMemos[k]=state.dayMemos[k]+"\n"+dm[k];
+  });
+  var pl=sanitizePlaces(data.places);
+  Object.keys(pl).forEach(function(k){
+    var cur=state.places[k];
+    if(!cur||!cur.length){state.places[k]=pl[k].slice();return;}
+    var counts={};
+    cur.forEach(function(x){counts[x]=(counts[x]||0)+1;});
+    pl[k].forEach(function(x){
+      if(counts[x]>0)counts[x]--;
+      else if(x)cur.push(x);
+    });
+  });
+  migrateDayMemos(state);
+  var have={};state.drinks.forEach(function(d){have[d.id]=1;});
+  impDrinks.forEach(function(d){
+    if(!have[d.id])state.drinks.push(d);});
+  ensureHomeOrder(state);
+  if(data.settings&&typeof data.settings.showTime==="boolean")
+    state.settings.showTime=data.settings.showTime;
+  save();
+}
+function afterImport(){
+  undoStack=[];viewDate=logicalToday();calCursor=viewDate.slice(0,7);
+  renderToday();renderCal();renderSearch();renderSettings();
+}
+
+/* ---------- PNG export (that day, with illustrations) ---------- */
+var pngBusy=false,pngUrl=null;
+function loadIconImg(id){
+  return new Promise(function(res){
+    var sym=document.getElementById(id)||document.getElementById("i-mug");
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">'+
+      sym.innerHTML+"</svg>";
+    var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+    var img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);res(null);};
+    img.src=url;
+  });
+}
+function showPngSheet(blob,filename,title,alt,shareTitle){
+  if(pngUrl)URL.revokeObjectURL(pngUrl);
+  pngUrl=URL.createObjectURL(blob);
+  var file=null,canShare=false;
+  try{
+    file=new File([blob],filename,{type:"image/png"});
+    canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  }catch(e){canShare=false;}
+  openSheet('<div class="st">'+esc(title)+'</div><div style="height:14px"></div>'+
+    '<img class="pngprev" src="'+pngUrl+'" alt="'+esc(alt)+'">'+
+    '<div class="btnrow"><button class="btn" id="pngSave">保存</button>'+
+    (canShare?'<button class="btn ghost" id="pngShare">共有</button>':"")+'</div>'+
+    '<p class="note">保存できない場合は、画像を長押しして保存してください。</p>'+
+    '<button class="del" id="pngClose">閉じる</button>');
+  $("pngClose").addEventListener("click",closeSheet);
+  $("pngSave").addEventListener("click",function(){
+    var a=document.createElement("a");
+    a.href=pngUrl;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  if(canShare)$("pngShare").addEventListener("click",function(){
+    navigator.share({files:[file],title:shareTitle}).catch(function(){});
+  });
+}
+function pngErrorSheet(){
+  openSheet('<div class="st">画像を作れませんでした</div>'+
+    '<p class="dlgmsg">もう一度お試しください。</p>'+
+    '<div class="btnrow"><button class="btn ghost" id="pngErrClose">閉じる</button></div>');
+  $("pngErrClose").addEventListener("click",closeSheet);
+}
+/* month aggregation: best day / best drink by cups, then pure alcohol.
+   日本酒 counts おちょこ+1合 together as one type. */
+function monthStats(ym){return periodStats(monthEntries(ym));}
+function periodStats(list){
+  var byDate={},types={},typeList=[];
+  var sakeDrink=drinkById("sake");
+  list.forEach(function(e){
+    var bd=byDate[e.date]||(byDate[e.date]={date:e.date,cups:0,g:0});
+    bd.cups++;bd.g+=e.g;
+    var isSake=(e.drinkId==="sake"||e.drinkId==="ochoko"||e.drinkId==="go"||
+      /^日本酒（/.test(e.name));
+    var key=isSake?"sake":(e.drinkId||("name:"+e.name));
+    var t=types[key];
+    if(!t){
+      if(isSake){
+        t={name:(sakeDrink&&sakeDrink.name!=="日本酒")?sakeDrink.name:"日本酒",
+          icon:"i-ochoko",color:(sakeDrink?sakeDrink.color:e.color),count:0,g:0};
+      }else{
+        var d=drinkById(e.drinkId);
+        t={name:d?d.name:(e.subtype?e.name.replace(/（.+）$/,""):e.name),
+          icon:d?d.icon:e.icon,
+          color:d?d.color:e.color,count:0,g:0};
+      }
+      types[key]=t;typeList.push(t);
+    }
+    t.count++;t.g+=e.g;
+  });
+  var days=Object.keys(byDate).map(function(k){return byDate[k];})
+    .sort(function(a,b){return b.cups-a.cups||b.g-a.g||
+      (a.date<b.date?-1:1);});
+  typeList.sort(function(a,b){return b.count-a.count||b.g-a.g;});
+  return {list:list,days:days,types:typeList,
+    totG:list.reduce(function(a,e){return a+e.g;},0)};
+}
+function generatePng(){
+  var list=entriesOn(viewDate);
+  if(!list.length||pngBusy)return;
+  pngBusy=true;
+  var btn=$("pngBtn");btn.disabled=true;btn.textContent="生成中…";
+  var showTime=state.settings.showTime!==false;
+  var FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
+  var W=1080,PAD=72,CW=W-PAD*2;
+  var mctx=document.createElement("canvas").getContext("2d");
+  function setF(ctx,w,size){ctx.font=w+" "+size+"px "+FONT;}
+  function wrap(text,maxW,w,size){
+    setF(mctx,w,size);
+    text=String(text||"");if(!text)return[];
+    var lines=[],line="";
+    for(var i=0;i<text.length;i++){
+      var ch=text[i],test=line+ch;
+      if(line&&mctx.measureText(test).width>maxW){lines.push(line);line=ch;}
+      else line=test;
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  var d=parseKey(viewDate);
+  var dateStr=d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())+"（"+WD[d.getDay()]+"）";
+  var totG=list.reduce(function(a,e){return a+e.g;},0);
+  var placeLines=[];
+  (state.places[viewDate]||[]).filter(function(x){return x;}).forEach(function(name,i){
+    wrap((i+1)+"次会　"+name,CW,400,36).forEach(function(l){placeLines.push(l);});
+  });
+  /* group by type, first-appearance order */
+  var groups=[],gmap={};
+  list.forEach(function(e){
+    var k=e.drinkId+"|"+e.name+"|"+e.icon;
+    if(!gmap[k]){gmap[k]={name:e.name,icon:e.icon,color:e.color,count:0};groups.push(gmap[k]);}
+    gmap[k].count++;
+  });
+  var cellW=CW/4,cellH=270,gridRows=Math.ceil(groups.length/4);
+  groups.forEach(function(g){
+    var m=/^(.+?)（(.+?)）$/.exec(g.name);
+    if(m)g.lines=[{t:m[1],w:700,size:32,dim:false},{t:m[2],w:400,size:26,dim:true}];
+    else{
+      var ls=splitName(g.name),maxLen=0;
+      ls.forEach(function(t){if(t.length>maxLen)maxLen=t.length;});
+      var sz=maxLen>=10?20:maxLen>=9?24:maxLen>=8?27:maxLen>=7?30:32;
+      g.lines=ls.map(function(t){return {t:t,w:700,size:sz,dim:false};});
+    }
+  });
+  var timeW=showTime?112:0,iconS=72,gapX=24,gColW=150;
+  var mainX=PAD+timeW+iconS+gapX,mainW=W-PAD-gColW-mainX;
+  var rows=list.map(function(e){
+    var nameLines=wrap(e.name,mainW,700,36);
+    var subLines=wrap(e.label+" ・ "+e.ml+"ml ・ "+e.abv+"%",mainW,400,30);
+    var memoLines=e.memo?wrap(e.memo,mainW,400,30):[];
+    var textH=nameLines.length*44+subLines.length*38+memoLines.length*38;
+    return {e:e,nameLines:nameLines,subLines:subLines,memoLines:memoLines,
+      h:Math.max(84,textH)+24};
+  });
+  var rowsH=rows.reduce(function(a,r){return a+r.h;},0);
+  var H=72+(36+34)+(72+20)+(placeLines.length?placeLines.length*44+14:0)
+    +(148+40)+(1+44)+(gridRows*cellH+16)+(1+40)+(34+28)+rowsH+72;
+
+  var iconIds={};
+  groups.forEach(function(g){iconIds[g.icon]=1;});
+  list.forEach(function(e){iconIds[e.icon]=1;});
+  Promise.all(Object.keys(iconIds).map(function(id){
+    return loadIconImg(id).then(function(img){return [id,img];});
+  })).then(function(pairs){
+    var imgs={};pairs.forEach(function(pr){imgs[pr[0]]=pr[1];});
+    var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="#111214";ctx.fillRect(0,0,W,H);
+    ctx.textBaseline="top";ctx.textAlign="left";
+    var INK="#f2efe8",DIM="rgba(242,239,232,.55)",DIM2="rgba(242,239,232,.78)";
+    var y=72;
+    try{ctx.letterSpacing="10px";}catch(e){}
+    setF(ctx,800,30);ctx.fillStyle="#e9c87e";ctx.fillText("DRINK LOG",PAD,y);
+    try{ctx.letterSpacing="0px";}catch(e){}
+    y+=36+34;
+    setF(ctx,700,64);ctx.fillStyle=INK;ctx.fillText(dateStr,PAD,y);
+    y+=72+20;
+    if(placeLines.length){
+      setF(ctx,400,36);ctx.fillStyle=DIM2;
+      placeLines.forEach(function(l){ctx.fillText(l,PAD,y);y+=44;});
+      y+=14;
+    }
+    /* hero totals */
+    setF(ctx,200,132);ctx.fillStyle=INK;
+    var cupsStr=String(list.length);
+    ctx.fillText(cupsStr,PAD,y);
+    var cupsW=ctx.measureText(cupsStr).width;
+    setF(ctx,400,44);ctx.fillStyle=DIM2;ctx.fillText("杯",PAD+cupsW+16,y+70);
+    ctx.textAlign="right";
+    setF(ctx,400,28);ctx.fillStyle=DIM;ctx.fillText("純アルコール",W-PAD,y+16);
+    setF(ctx,700,58);ctx.fillStyle=INK;ctx.fillText("約"+fmtG(totG)+"g",W-PAD,y+56);
+    ctx.textAlign="left";
+    y+=148+40;
+    ctx.fillStyle="#26272c";ctx.fillRect(PAD,y,CW,1);y+=1+44;
+    /* icon grid by type */
+    var gridY=y;
+    groups.forEach(function(g,i){
+      var cx=PAD+(i%4)*cellW+cellW/2,cy=gridY+Math.floor(i/4)*cellH;
+      var img=imgs[g.icon];
+      if(img)ctx.drawImage(img,cx-75,cy,150,150);
+      /* count badge */
+      var bx=cx+62,by=cy+16,br=g.count>=10?38:34;
+      ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);
+      ctx.fillStyle=g.color;ctx.fill();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+      setF(ctx,800,g.count>=10?32:36);ctx.fillText(String(g.count),bx,by+2);
+      ctx.textBaseline="top";
+      var ny=cy+166;
+      g.lines.forEach(function(l){
+        setF(ctx,l.w,l.size);ctx.fillStyle=l.dim?DIM:INK;
+        ctx.fillText(l.t,cx,ny);ny+=l.size+12;
+      });
+      ctx.textAlign="left";
+    });
+    y=gridY+gridRows*cellH+16;
+    ctx.fillStyle="#26272c";ctx.fillRect(PAD,y,CW,1);y+=1+40;
+    try{ctx.letterSpacing="6px";}catch(e){}
+    setF(ctx,700,26);ctx.fillStyle=DIM;ctx.fillText("記録",PAD,y);
+    try{ctx.letterSpacing="0px";}catch(e){}
+    y+=34+28;
+    rows.forEach(function(r){
+      var e=r.e,ry=y;
+      if(showTime){
+        setF(ctx,400,32);ctx.fillStyle=DIM;
+        ctx.fillText(entryTimeStr(e)||"—",PAD,ry+8);
+      }
+      var img=imgs[e.icon];
+      if(img)ctx.drawImage(img,PAD+timeW,ry,iconS,iconS);
+      var ty=ry;
+      setF(ctx,700,36);ctx.fillStyle=INK;
+      r.nameLines.forEach(function(l){ctx.fillText(l,mainX,ty);ty+=44;});
+      setF(ctx,400,30);ctx.fillStyle=DIM;
+      r.subLines.forEach(function(l){ctx.fillText(l,mainX,ty);ty+=38;});
+      if(r.memoLines.length){
+        ctx.fillStyle="rgba(233,200,126,.92)";
+        r.memoLines.forEach(function(l){ctx.fillText(l,mainX,ty);ty+=38;});
+      }
+      ctx.textAlign="right";setF(ctx,400,32);ctx.fillStyle=DIM2;
+      ctx.fillText("約"+fmtG(e.g)+"g",W-PAD,ry+8);
+      ctx.textAlign="left";
+      y+=r.h;
+    });
+    return new Promise(function(res){cv.toBlob(res,"image/png");});
+  }).then(function(blob){
+    pngBusy=false;btn.textContent="画像";renderToday();
+    if(!blob)throw new Error("toBlob failed");
+    showPngSheet(blob,"drink-log-"+viewDate.replace(/-/g,"")+".png",
+      "画像",dateStr+"の記録の画像","DRINK LOG "+dateStr);
+  }).catch(function(){
+    pngBusy=false;btn.textContent="画像";renderToday();
+    pngErrorSheet();
+  });
+}
+$("pngBtn").addEventListener("click",generatePng);
+
+/* ---------- PNG export (that month) ---------- */
+function generateMonthPng(){
+  var ym=calCursor;
+  var st=monthStats(ym);
+  if(!st.list.length||pngBusy)return;
+  pngBusy=true;
+  var btn=$("monthPngBtn");btn.disabled=true;btn.textContent="生成中…";
+  var FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
+  var W=1080,PAD=72,CW=W-PAD*2;
+  var mctx=document.createElement("canvas").getContext("2d");
+  function setF(ctx,w,size){ctx.font=w+" "+size+"px "+FONT;}
+  function wrap(text,maxW,w,size){
+    setF(mctx,w,size);
+    text=String(text||"");if(!text)return[];
+    var lines=[],line="";
+    for(var i=0;i<text.length;i++){
+      var ch=text[i],test=line+ch;
+      if(line&&mctx.measureText(test).width>maxW){lines.push(line);line=ch;}
+      else line=test;
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  function fitSize(text,w,start,maxW){
+    var size=start;
+    setF(mctx,w,size);
+    while(size>24&&mctx.measureText(text).width>maxW){
+      size-=4;setF(mctx,w,size);
+    }
+    return size;
+  }
+  var yNum=+ym.slice(0,4),mNum=+ym.slice(5,7);
+  var monthStr=yNum+"年"+mNum+"月";
+  var bestDay=st.days[0],bestDrink=st.types[0];
+  var bd=parseKey(bestDay.date);
+  var bestDayStr=(bd.getMonth()+1)+"月"+bd.getDate()+"日（"+WD[bd.getDay()]+"）";
+  var placeLines=[];
+  (state.places[bestDay.date]||[]).filter(function(x){return x;})
+    .forEach(function(name,i){
+      wrap((i+1)+"次会　"+name,CW-300,400,34)
+        .forEach(function(l){placeLines.push(l);});
+    });
+  var gridCols=8,gridPad=40,cellW=(W-gridPad*2)/gridCols,cellH=176,
+    gridRows=Math.ceil(st.types.length/gridCols);
+  st.types.forEach(function(t){
+    t.lines=splitName(t.name);
+    var maxLen=0;
+    t.lines.forEach(function(l){if(l.length>maxLen)maxLen=l.length;});
+    var size=maxLen>=8?16:maxLen>=7?18:maxLen>=6?20:maxLen>=5?22:24;
+    setF(mctx,700,size);
+    while(size>13&&t.lines.some(function(l){
+        return mctx.measureText(l).width>cellW-4;})){
+      size-=1;setF(mctx,700,size);
+    }
+    t.nameSize=size;
+  });
+  var rankRows=st.days.slice(0,5).map(function(r){
+    var d=parseKey(r.date);
+    var place=placeText(r.date);
+    return {r:r,label:(d.getMonth()+1)+"月"+d.getDate()+"日（"+WD[d.getDay()]+"）",
+      placeLines:place?wrap(place,CW-360,400,28):[]};
+  });
+  var rankH=rankRows.reduce(function(a,x){
+    return a+Math.max(72,52+x.placeLines.length*36+16);},0);
+  var bestDayH=54+68+placeLines.length*42+36;
+  var H=72+(36+34)+(72+28)+118+(1+44)+bestDayH+(1+44)+(54+240+36)
+    +(1+44)+(34+28)+(gridRows*cellH+16)+(1+40)+(34+28)+rankH+72;
+
+  var iconIds={};
+  st.types.forEach(function(t){iconIds[t.icon]=1;});
+  Promise.all(Object.keys(iconIds).map(function(id){
+    return loadIconImg(id).then(function(img){return [id,img];});
+  })).then(function(pairs){
+    var imgs={};pairs.forEach(function(pr){imgs[pr[0]]=pr[1];});
+    var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="#111214";ctx.fillRect(0,0,W,H);
+    ctx.textBaseline="top";ctx.textAlign="left";
+    var INK="#f2efe8",DIM="rgba(242,239,232,.55)",DIM2="rgba(242,239,232,.78)",
+      GOLD="#e9c87e";
+    function divider(yy){
+      ctx.fillStyle="#26272c";ctx.fillRect(PAD,yy,CW,1);return yy+1+44;
+    }
+    function sectionLabel(text,yy){
+      try{ctx.letterSpacing="6px";}catch(e){}
+      setF(ctx,700,26);ctx.fillStyle=DIM;ctx.fillText(text,PAD,yy);
+      try{ctx.letterSpacing="0px";}catch(e){}
+      return yy+34+20;
+    }
+    var y=72;
+    try{ctx.letterSpacing="10px";}catch(e){}
+    setF(ctx,800,30);ctx.fillStyle=GOLD;ctx.fillText("DRINK LOG",PAD,y);
+    try{ctx.letterSpacing="0px";}catch(e){}
+    y+=36+34;
+    setF(ctx,700,64);ctx.fillStyle=INK;ctx.fillText(monthStr,PAD,y);
+    y+=72+28;
+    /* month totals: cups / pure alcohol / drinking days */
+    var stats=[
+      {v:st.list.length+"杯",k:"合計"},
+      {v:"約"+fmtG(st.totG)+"g",k:"純アルコール"},
+      {v:st.days.length+"日",k:"飲んだ日数"}
+    ];
+    stats.forEach(function(x,i){
+      var x0=PAD+i*(CW/3);
+      setF(ctx,200,fitSize(x.v,200,72,CW/3-24));ctx.fillStyle=INK;
+      ctx.fillText(x.v,x0,y);
+      setF(ctx,400,26);ctx.fillStyle=DIM;ctx.fillText(x.k,x0+4,y+84);
+    });
+    y+=118;
+    y=divider(y);
+    /* best day */
+    y=sectionLabel("一番飲んだ日",y);
+    setF(ctx,700,54);ctx.fillStyle=INK;ctx.fillText(bestDayStr,PAD,y);
+    ctx.textAlign="right";
+    setF(ctx,700,54);ctx.fillStyle=GOLD;
+    ctx.fillText(bestDay.cups+"杯",W-PAD,y);
+    setF(ctx,400,32);ctx.fillStyle=DIM2;
+    ctx.fillText("約"+fmtG(bestDay.g)+"g",W-PAD,y+66);
+    ctx.textAlign="left";
+    y+=68;
+    if(placeLines.length){
+      setF(ctx,400,34);ctx.fillStyle=DIM2;
+      placeLines.forEach(function(l){ctx.fillText(l,PAD,y);y+=42;});
+    }
+    y+=36;
+    y=divider(y);
+    /* best drink */
+    y=sectionLabel("一番飲んだお酒",y);
+    var bImg=imgs[bestDrink.icon];
+    if(bImg)ctx.drawImage(bImg,PAD,y,230,230);
+    var bx=PAD+230+44,bw=W-PAD-bx;
+    var nameLines=splitName(bestDrink.name);
+    var nSize=64;
+    nameLines.forEach(function(l){
+      nSize=Math.min(nSize,fitSize(l,700,64,bw));});
+    var ny=y+18;
+    setF(ctx,700,nSize);ctx.fillStyle=INK;
+    nameLines.forEach(function(l){ctx.fillText(l,bx,ny);ny+=nSize+14;});
+    ny+=14;
+    setF(ctx,200,84);ctx.fillStyle=GOLD;
+    var cupsStr=bestDrink.count+"杯";
+    ctx.fillText(cupsStr,bx,ny);
+    var cupsW=ctx.measureText(cupsStr).width;
+    setF(ctx,400,34);ctx.fillStyle=DIM2;
+    ctx.fillText("約"+fmtG(bestDrink.g)+"g",bx+cupsW+28,ny+40);
+    y+=240+36;
+    y=divider(y);
+    /* types grid */
+    y=sectionLabel("種類ごと",y);
+    var gridY=y;
+    st.types.forEach(function(t,i){
+      var cx=gridPad+(i%gridCols)*cellW+cellW/2,
+        cy=gridY+Math.floor(i/gridCols)*cellH;
+      var img=imgs[t.icon];
+      if(img)ctx.drawImage(img,cx-44,cy,88,88);
+      var badgeX=cx+38,badgeY=cy+10,br=t.count>=10?24:21;
+      ctx.beginPath();ctx.arc(badgeX,badgeY,br,0,Math.PI*2);
+      ctx.fillStyle=t.color;ctx.fill();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+      setF(ctx,800,t.count>=10?24:26);
+      ctx.fillText(String(t.count),badgeX,badgeY+1);
+      ctx.textBaseline="top";
+      var ly=cy+98;
+      setF(ctx,700,t.nameSize);ctx.fillStyle=INK;
+      t.lines.forEach(function(l){ctx.fillText(l,cx,ly);ly+=t.nameSize+7;});
+      ctx.textAlign="left";
+    });
+    y=gridY+gridRows*cellH+16;
+    ctx.fillStyle="#26272c";ctx.fillRect(PAD,y,CW,1);y+=1+40;
+    y=sectionLabel("飲んだ日ランキング",y);
+    rankRows.forEach(function(x,i){
+      var ry=y;
+      setF(ctx,i===0?700:200,40);
+      ctx.fillStyle=i===0?GOLD:DIM2;ctx.textAlign="center";
+      ctx.fillText(String(i+1),PAD+24,ry+2);
+      ctx.textAlign="left";
+      setF(ctx,700,36);ctx.fillStyle=INK;
+      ctx.fillText(x.label,PAD+76,ry+4);
+      var py=ry+52;
+      if(x.placeLines.length){
+        setF(ctx,400,28);ctx.fillStyle=DIM;
+        x.placeLines.forEach(function(l){
+          ctx.fillText(l,PAD+76,py);py+=36;});
+      }
+      ctx.textAlign="right";
+      setF(ctx,700,36);ctx.fillStyle=INK;
+      ctx.fillText(x.r.cups+"杯",W-PAD,ry+4);
+      setF(ctx,400,28);ctx.fillStyle=DIM;
+      ctx.fillText("約"+fmtG(x.r.g)+"g",W-PAD,ry+52);
+      ctx.textAlign="left";
+      y+=Math.max(72,52+x.placeLines.length*36+16);
+    });
+    return new Promise(function(res){cv.toBlob(res,"image/png");});
+  }).then(function(blob){
+    pngBusy=false;btn.textContent="月の画像";renderCal();
+    if(!blob)throw new Error("toBlob failed");
+    showPngSheet(blob,"drink-log-"+ym.replace("-","")+".png",
+      "月の画像",monthStr+"のまとめ画像","DRINK LOG "+monthStr);
+  }).catch(function(){
+    pngBusy=false;btn.textContent="月の画像";renderCal();
+    pngErrorSheet();
+  });
+}
+$("monthPngBtn").addEventListener("click",generateMonthPng);
+/* ---------- PNG export (that year) ---------- */
+function generateYearPng(){
+  var year=calCursor.slice(0,4);
+  var list=state.entries.filter(function(e){
+    return e.date.slice(0,4)===year;});
+  var st=periodStats(list);
+  if(!st.list.length||pngBusy)return;
+  pngBusy=true;
+  var btn=$("yearPngBtn");btn.disabled=true;btn.textContent="生成中…";
+  var FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
+  var W=1080,PAD=72,CW=W-PAD*2;
+  var mctx=document.createElement("canvas").getContext("2d");
+  function setF(ctx,w,size){ctx.font=w+" "+size+"px "+FONT;}
+  function wrap(text,maxW,w,size){
+    setF(mctx,w,size);
+    text=String(text||"");if(!text)return[];
+    var lines=[],line="";
+    for(var i=0;i<text.length;i++){
+      var ch=text[i],test=line+ch;
+      if(line&&mctx.measureText(test).width>maxW){lines.push(line);line=ch;}
+      else line=test;
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  function fitSize(text,w,start,maxW){
+    var size=start;
+    setF(mctx,w,size);
+    while(size>24&&mctx.measureText(text).width>maxW){
+      size-=4;setF(mctx,w,size);
+    }
+    return size;
+  }
+  var yearStr=year+"年";
+  var bestDay=st.days[0],bestDrink=st.types[0];
+  var bd=parseKey(bestDay.date);
+  var bestDayStr=(bd.getMonth()+1)+"月"+bd.getDate()+"日（"+WD[bd.getDay()]+"）";
+  var placeLines=[];
+  (state.places[bestDay.date]||[]).filter(function(x){return x;})
+    .forEach(function(name,i){
+      wrap((i+1)+"次会　"+name,CW-300,400,34)
+        .forEach(function(l){placeLines.push(l);});
+    });
+  /* cups per month, for the bar chart + best month */
+  var months=[];
+  for(var mi=0;mi<12;mi++)months.push({cups:0,g:0});
+  list.forEach(function(e){
+    var mo=months[+e.date.slice(5,7)-1];mo.cups++;mo.g+=e.g;});
+  var bestMonth=0;
+  months.forEach(function(mo,i){
+    if(mo.cups>months[bestMonth].cups||
+       (mo.cups===months[bestMonth].cups&&mo.g>months[bestMonth].g))
+      bestMonth=i;});
+  var maxMonthCups=Math.max(1,months[bestMonth].cups);
+  var gridCols=8,gridPad=40,cellW=(W-gridPad*2)/gridCols,cellH=176,
+    gridRows=Math.ceil(st.types.length/gridCols);
+  st.types.forEach(function(t){
+    t.lines=splitName(t.name);
+    var maxLen=0;
+    t.lines.forEach(function(l){if(l.length>maxLen)maxLen=l.length;});
+    var size=maxLen>=8?16:maxLen>=7?18:maxLen>=6?20:maxLen>=5?22:24;
+    setF(mctx,700,size);
+    while(size>13&&t.lines.some(function(l){
+        return mctx.measureText(l).width>cellW-4;})){
+      size-=1;setF(mctx,700,size);
+    }
+    t.nameSize=size;
+  });
+  var chartH=210;
+  var bestDayH=54+68+placeLines.length*42+36;
+  var H=72+(36+34)+(72+28)+118+(1+44)+(54+20+chartH+44+36)+(1+44)
+    +bestDayH+(1+44)+(54+240+36)+(1+44)+(34+28)
+    +(gridRows*cellH+16)+72;
+
+  var iconIds={};
+  st.types.forEach(function(t){iconIds[t.icon]=1;});
+  Promise.all(Object.keys(iconIds).map(function(id){
+    return loadIconImg(id).then(function(img){return [id,img];});
+  })).then(function(pairs){
+    var imgs={};pairs.forEach(function(pr){imgs[pr[0]]=pr[1];});
+    var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="#111214";ctx.fillRect(0,0,W,H);
+    ctx.textBaseline="top";ctx.textAlign="left";
+    var INK="#f2efe8",DIM="rgba(242,239,232,.55)",DIM2="rgba(242,239,232,.78)",
+      GOLD="#e9c87e";
+    function divider(yy){
+      ctx.fillStyle="#26272c";ctx.fillRect(PAD,yy,CW,1);return yy+1+44;
+    }
+    function sectionLabel(text,yy){
+      try{ctx.letterSpacing="6px";}catch(e){}
+      setF(ctx,700,26);ctx.fillStyle=DIM;ctx.fillText(text,PAD,yy);
+      try{ctx.letterSpacing="0px";}catch(e){}
+      return yy+34+20;
+    }
+    var y=72;
+    try{ctx.letterSpacing="10px";}catch(e){}
+    setF(ctx,800,30);ctx.fillStyle=GOLD;ctx.fillText("DRINK LOG",PAD,y);
+    try{ctx.letterSpacing="0px";}catch(e){}
+    y+=36+34;
+    setF(ctx,700,64);ctx.fillStyle=INK;ctx.fillText(yearStr,PAD,y);
+    y+=72+28;
+    /* year totals: cups / pure alcohol / drinking days */
+    var stats=[
+      {v:st.list.length+"杯",k:"合計"},
+      {v:"約"+fmtG(st.totG)+"g",k:"純アルコール"},
+      {v:st.days.length+"日",k:"飲んだ日数"}
+    ];
+    stats.forEach(function(x,i){
+      var x0=PAD+i*(CW/3);
+      setF(ctx,200,fitSize(x.v,200,72,CW/3-24));ctx.fillStyle=INK;
+      ctx.fillText(x.v,x0,y);
+      setF(ctx,400,26);ctx.fillStyle=DIM;ctx.fillText(x.k,x0+4,y+84);
+    });
+    y+=118;
+    y=divider(y);
+    /* cups per month: bar chart, best month in gold */
+    y=sectionLabel("月ごと",y);
+    ctx.textAlign="right";
+    setF(ctx,700,30);ctx.fillStyle=GOLD;
+    ctx.fillText("一番飲んだ月 "+(bestMonth+1)+"月・"+
+      months[bestMonth].cups+"杯",W-PAD,y-54);
+    ctx.textAlign="left";
+    y+=20;
+    var baseY=y+chartH,colW=CW/12,barW=42;
+    months.forEach(function(mo,i){
+      var cx=PAD+i*colW+colW/2;
+      var bh=mo.cups?Math.max(8,chartH*mo.cups/maxMonthCups):0;
+      if(bh){
+        ctx.fillStyle=(i===bestMonth)?GOLD:"rgba(233,200,126,.38)";
+        ctx.fillRect(cx-barW/2,baseY-bh,barW,bh);
+        ctx.textAlign="center";
+        setF(ctx,700,25);
+        ctx.fillStyle=(i===bestMonth)?GOLD:DIM2;
+        ctx.fillText(String(mo.cups),cx,baseY-bh-36);
+      }
+      ctx.textAlign="center";
+      setF(ctx,i===bestMonth?700:400,24);
+      ctx.fillStyle=(i===bestMonth)?GOLD:DIM;
+      ctx.fillText((i+1)+"月",cx,baseY+14);
+      ctx.textAlign="left";
+    });
+    ctx.fillStyle="#26272c";ctx.fillRect(PAD,baseY,CW,1);
+    y=baseY+44+36;
+    y=divider(y);
+    /* best day */
+    y=sectionLabel("一番飲んだ日",y);
+    setF(ctx,700,54);ctx.fillStyle=INK;ctx.fillText(bestDayStr,PAD,y);
+    ctx.textAlign="right";
+    setF(ctx,700,54);ctx.fillStyle=GOLD;
+    ctx.fillText(bestDay.cups+"杯",W-PAD,y);
+    setF(ctx,400,32);ctx.fillStyle=DIM2;
+    ctx.fillText("約"+fmtG(bestDay.g)+"g",W-PAD,y+66);
+    ctx.textAlign="left";
+    y+=68;
+    if(placeLines.length){
+      setF(ctx,400,34);ctx.fillStyle=DIM2;
+      placeLines.forEach(function(l){ctx.fillText(l,PAD,y);y+=42;});
+    }
+    y+=36;
+    y=divider(y);
+    /* best drink */
+    y=sectionLabel("一番飲んだお酒",y);
+    var bImg=imgs[bestDrink.icon];
+    if(bImg)ctx.drawImage(bImg,PAD,y,230,230);
+    var bx=PAD+230+44,bw=W-PAD-bx;
+    var nameLines=splitName(bestDrink.name);
+    var nSize=64;
+    nameLines.forEach(function(l){
+      nSize=Math.min(nSize,fitSize(l,700,64,bw));});
+    var ny=y+18;
+    setF(ctx,700,nSize);ctx.fillStyle=INK;
+    nameLines.forEach(function(l){ctx.fillText(l,bx,ny);ny+=nSize+14;});
+    ny+=14;
+    setF(ctx,200,84);ctx.fillStyle=GOLD;
+    var cupsStr=bestDrink.count+"杯";
+    ctx.fillText(cupsStr,bx,ny);
+    var cupsW=ctx.measureText(cupsStr).width;
+    setF(ctx,400,34);ctx.fillStyle=DIM2;
+    ctx.fillText("約"+fmtG(bestDrink.g)+"g",bx+cupsW+28,ny+40);
+    y+=240+36;
+    y=divider(y);
+    /* types grid */
+    y=sectionLabel("種類ごと",y);
+    var gridY=y;
+    st.types.forEach(function(t,i){
+      var cx=gridPad+(i%gridCols)*cellW+cellW/2,
+        cy=gridY+Math.floor(i/gridCols)*cellH;
+      var img=imgs[t.icon];
+      if(img)ctx.drawImage(img,cx-44,cy,88,88);
+      var badgeX=cx+38,badgeY=cy+10,br=t.count>=10?24:21;
+      ctx.beginPath();ctx.arc(badgeX,badgeY,br,0,Math.PI*2);
+      ctx.fillStyle=t.color;ctx.fill();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+      setF(ctx,800,t.count>=10?24:26);
+      ctx.fillText(String(t.count),badgeX,badgeY+1);
+      ctx.textBaseline="top";
+      var ly=cy+98;
+      setF(ctx,700,t.nameSize);ctx.fillStyle=INK;
+      t.lines.forEach(function(l){ctx.fillText(l,cx,ly);ly+=t.nameSize+7;});
+      ctx.textAlign="left";
+    });
+    y=gridY+gridRows*cellH+16;
+    return new Promise(function(res){cv.toBlob(res,"image/png");});
+  }).then(function(blob){
+    pngBusy=false;btn.textContent="年の画像";renderCal();
+    if(!blob)throw new Error("toBlob failed");
+    showPngSheet(blob,"drink-log-"+year+".png",
+      "年の画像",yearStr+"のまとめ画像","DRINK LOG "+yearStr);
+  }).catch(function(){
+    pngBusy=false;btn.textContent="年の画像";renderCal();
+    pngErrorSheet();
+  });
+}
+$("yearPngBtn").addEventListener("click",generateYearPng);
+
+
+/* ---------- home order: long-press on the home grid to rearrange ----------
+   A drag starts only after a long press, in reorder mode too: moving
+   before the long press fires cancels it, so a swipe always scrolls and
+   never reorders. Once grabbed, cells make way while dragging, edges
+   auto-scroll, and 完了 / 元の順に戻す sit in the sticky bar above the grid.
+
+   Freeze fix (v0.13): moving the grabbed cell in the DOM (insertBefore)
+   drops its implicit pointer capture on Android, so pointerup used to
+   land on another element and the drag never ended — the document
+   touchmove lock and the auto-scroll rAF then stayed on forever, even
+   after leaving reorder mode. Move/up/cancel are now handled on window
+   (they arrive regardless of capture or target), capture is re-taken
+   after each swap, and every exit path (完了, 元の順に戻す, view switch,
+   blur, tab hide, detached cell) force-cleans the drag state. */
+var orderMode=false,dragState=null,activePress=null;
+var suppressTapAt=0,suppressTapId=null;
+function cancelPress(){
+  if(!activePress)return;
+  if(activePress.timer)clearTimeout(activePress.timer);
+  activePress=null;
+}
+function cleanupDrag(save){
+  if(!dragState)return false;
+  var ds=dragState;
+  dragState=null;
+  if(ds.raf)cancelAnimationFrame(ds.raf);
+  ds.cell.classList.remove("dragging");
+  ds.cell.style.transform="";
+  ds.cell.style.transition="";
+  try{
+    if(ds.btn&&ds.btn.releasePointerCapture)
+      ds.btn.releasePointerCapture(ds.pointerId);
+  }catch(e){}
+  suppressTapAt=Date.now();
+  suppressTapId=ds.cell.getAttribute("data-id");
+  if(save)saveOrderFromGrid();
+  return true;
+}
+function gridCells(){
+  var g=document.querySelector("#grid .grid");
+  return g?Array.prototype.slice.call(
+    g.querySelectorAll(".cell[data-id]")):[];
+}
+function saveOrderFromGrid(){
+  var visibleIds=gridCells().map(function(c){
+    return c.getAttribute("data-id");});
+  if(!visibleIds.length)return;
+  var visible={};
+  visibleIds.forEach(function(id){visible[id]=1;});
+  ensureHomeOrder(state);
+  var next=0;
+  state.homeOrder=state.homeOrder.map(function(id){
+    return visible[id]?visibleIds[next++]:id;});
+  save();
+}
+function enterOrderMode(){
+  if(orderMode)return;
+  orderMode=true;
+  closeSheet();hideToast();
+  $("view-today").classList.add("ordermode");
+  var g=document.querySelector("#grid .grid");
+  if(g)g.classList.add("ordermode");
+  updateTodayBar();
+}
+function exitOrderMode(){
+  cancelPress();
+  cleanupDrag(true);
+  if(!orderMode)return;
+  orderMode=false;
+  $("view-today").classList.remove("ordermode");
+  renderToday();
+  updateTodayBar();
+}
+function layoutRect(el){
+  var t=el.style.transform;
+  el.style.transform="none";
+  var r=el.getBoundingClientRect();
+  el.style.transform=t;
+  return r;
+}
+function updateDragPos(){
+  if(!dragState)return;
+  var r=layoutRect(dragState.cell);
+  var dx=(dragState.lastX-dragState.grabDX)-r.left;
+  var dy=(dragState.lastY-dragState.grabDY)-r.top;
+  dragState.cell.style.transform=
+    "translate("+dx+"px,"+dy+"px) scale(1.08)";
+}
+function checkDragTarget(){
+  if(!dragState)return;
+  var g=document.querySelector("#grid .grid");
+  if(!g)return;
+  var cells=gridCells();
+  if(cells.length<2)return;
+  var gr=g.getBoundingClientRect();
+  var cx=(dragState.lastX-dragState.grabDX)+
+    dragState.cell.offsetWidth/2-gr.left;
+  var cy=(dragState.lastY-dragState.grabDY)+
+    dragState.cell.offsetHeight/2-gr.top;
+  var cellW=gr.width/4;
+  var rowH=cells[0].offsetHeight+13;
+  var col=Math.max(0,Math.min(3,Math.floor(cx/cellW)));
+  var row=Math.max(0,Math.floor(cy/rowH));
+  var idx=Math.max(0,Math.min(cells.length-1,row*4+col));
+  var cur=cells.indexOf(dragState.cell);
+  if(idx===cur)return;
+  var before={};
+  cells.forEach(function(c){
+    if(c!==dragState.cell)
+      before[c.getAttribute("data-id")]={x:c.offsetLeft,y:c.offsetTop};});
+  var ref=cells[idx];
+  if(idx>cur)g.insertBefore(dragState.cell,ref.nextSibling);
+  else g.insertBefore(dragState.cell,ref);
+  /* the DOM move drops pointer capture; take it back (window-level
+     handlers below keep the drag alive even if this fails) */
+  try{dragState.btn.setPointerCapture(dragState.pointerId);}catch(e){}
+  gridCells().forEach(function(c){
+    if(c===dragState.cell)return;
+    var b=before[c.getAttribute("data-id")];
+    if(!b)return;
+    var dx=b.x-c.offsetLeft,dy=b.y-c.offsetTop;
+    if(!dx&&!dy)return;
+    c.style.transition="none";
+    c.style.transform="translate("+dx+"px,"+dy+"px)";
+    requestAnimationFrame(function(){
+      c.style.transition="transform .18s ease";
+      c.style.transform="";
+      setTimeout(function(){c.style.transition="";},200);
+    });
+  });
+  updateDragPos();
+}
+function autoScrollLoop(){
+  var ds=dragState;
+  if(!ds)return;
+  if(!document.contains(ds.cell)){cleanupDrag(false);return;}
+  var y=ds.lastY,h=window.innerHeight,sp=0;
+  if(y<72)sp=-Math.min(14,Math.ceil((72-y)/4)+4);
+  else if(y>h-110)sp=Math.min(14,Math.ceil((y-(h-110))/4)+4);
+  if(sp){window.scrollBy(0,sp);updateDragPos();checkDragTarget();}
+  if(dragState===ds)ds.raf=requestAnimationFrame(autoScrollLoop);
+}
+function startDrag(cell,pointerId,x,y,btn){
+  if(dragState||!document.contains(cell))return;
+  var r=cell.getBoundingClientRect();
+  dragState={cell:cell,btn:btn,pointerId:pointerId,lastX:x,lastY:y,
+    grabDX:x-r.left,grabDY:y-r.top,raf:null};
+  cell.classList.add("dragging");
+  cell.style.transition="none";
+  try{btn.setPointerCapture(pointerId);}catch(e){}
+  if(navigator.vibrate)navigator.vibrate(15);
+  updateDragPos();
+  dragState.raf=requestAnimationFrame(autoScrollLoop);
+}
+function attachOrderHandlers(cell){
+  var btn=cell.querySelector(".tap");
+  btn.addEventListener("contextmenu",function(e){e.preventDefault();});
+  btn.addEventListener("pointerdown",function(e){
+    if(dragState||activePress)return;
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    /* long press only, in reorder mode too: a swipe that starts moving
+       before the timer fires cancels it below and scrolls instead */
+    var press={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,
+      timer:null};
+    activePress=press;
+    press.timer=setTimeout(function(){
+      if(activePress!==press)return;
+      activePress=null;
+      if(!document.contains(cell))return;
+      if(!orderMode)enterOrderMode();
+      startDrag(cell,press.pointerId,press.startX,press.startY,btn);
+    },420);
+  });
+  btn.addEventListener("keydown",function(e){
+    if(!orderMode)return;
+    var delta=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:
+      e.key==="ArrowUp"?-4:e.key==="ArrowDown"?4:0;
+    if(!delta)return;
+    e.preventDefault();
+    var cells=gridCells(),cur=cells.indexOf(cell);
+    var idx=Math.max(0,Math.min(cells.length-1,cur+delta));
+    if(idx===cur)return;
+    var g=cell.parentNode,ref=cells[idx];
+    if(idx>cur)g.insertBefore(cell,ref.nextSibling);
+    else g.insertBefore(cell,ref);
+    saveOrderFromGrid();
+    btn.focus();
+  });
+}
+/* Window-level, not on the grabbed button: after a DOM swap the button
+   may lose pointer capture and never see pointerup, which used to leave
+   the drag (and its scroll lock) running forever. */
+window.addEventListener("pointermove",function(e){
+  if(dragState&&e.pointerId===dragState.pointerId){
+    if(!document.contains(dragState.cell)){cleanupDrag(false);return;}
+    e.preventDefault();
+    dragState.lastX=e.clientX;
+    dragState.lastY=e.clientY;
+    updateDragPos();
+    checkDragTarget();
+    return;
+  }
+  if(!activePress||e.pointerId!==activePress.pointerId)return;
+  var dx=e.clientX-activePress.startX,dy=e.clientY-activePress.startY;
+  if(dx*dx+dy*dy>100)cancelPress(); /* moved first: scroll / tap wins */
+},{passive:false});
+function finishPointer(e){
+  if(activePress&&e.pointerId===activePress.pointerId)cancelPress();
+  if(dragState&&e.pointerId===dragState.pointerId)cleanupDrag(true);
+}
+window.addEventListener("pointerup",finishPointer);
+window.addEventListener("pointercancel",finishPointer);
+window.addEventListener("blur",function(){
+  cancelPress();cleanupDrag(true);});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){cancelPress();cleanupDrag(true);}});
+document.addEventListener("touchmove",function(e){
+  if(!dragState)return;
+  if(!document.contains(dragState.cell)){cleanupDrag(false);return;}
+  e.preventDefault();
+},{passive:false});
+$("orderBtn").addEventListener("click",function(){enterOrderMode();});
+$("orderDoneBtn").addEventListener("click",function(){exitOrderMode();});
+$("orderResetBtn").addEventListener("click",function(){
+  cancelPress();
+  cleanupDrag(false);
+  state.homeOrder=orderedDrinks(state.drinks).map(function(d){return d.id;});
+  save();
+  renderToday();
+});
+
+/* ---------- nav ---------- */
+function showView(name){
+  if(name!=="today")exitOrderMode();
+  ["today","cal","search","set"].forEach(function(v){
+    $("view-"+v).classList.toggle("on",v===name);});
+  document.querySelectorAll("nav button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-view")===name);});
+  if(name==="cal")renderCal();
+  if(name==="search")renderSearch();
+  if(name==="set")renderSettings();
+  if(name==="today")renderToday();
+  updateTodayBar();
+}
+document.querySelectorAll("nav button").forEach(function(b){
+  b.addEventListener("click",function(){closeSheet();showView(b.getAttribute("data-view"));window.scrollTo(0,0);});
+});
+
+renderToday();renderCal();renderSearch();renderSettings();
+})();
+</script>
+<script>
+/* PWA: service worker登録（http/httpsで開いたときだけ。単体HTMLをファイルで開いても壊れない） */
+if ("serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.protocol === "http:")) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
